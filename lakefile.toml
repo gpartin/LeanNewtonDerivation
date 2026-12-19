@@ -1,0 +1,15 @@
+name = "LeanNewtonDerivation"
+defaultTargets = ["LeanNewtonDerivation"]
+
+[[lean_lib]]
+name = "LeanNewtonDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "256162ba4119650411258c4776638458ad21a481"
+
+[[require]]
+name = "LeanGravityDerivation"
+git = "https://github.com/gpartin/LeanGravityDerivation.git"
+rev = "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d"
