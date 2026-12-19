@@ -1,1 +1,2 @@
-import LeanGravityDerivation.Stage2.PointSource
+import LeanNewtonDerivation.Gradient
+import LeanNewtonDerivation.Release
