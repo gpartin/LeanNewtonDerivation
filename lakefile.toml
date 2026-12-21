@@ -6,10 +6,16 @@ name = "LeanNewtonDerivation"
 
 [[require]]
 name = "C19Core"
-git = "https://github.com/gpartin/C19Core.git"
-rev = "256162ba4119650411258c4776638458ad21a481"
+# Offline workspace checkout pinned to C19Core commit
+# 0bf8f898a7d44ce08b3eb03e52262fed489e6a40.
+path = "../../Core/C19Core"
 
 [[require]]
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
 rev = "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d"
+
+[[require]]
+name = "LeanMetricDerivation"
+git = "https://github.com/gpartin/LeanMetricDerivation.git"
+rev = "baecb6ed73140d018e817291b609d29e85c48594"

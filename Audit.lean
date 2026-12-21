@@ -14,7 +14,9 @@ private meta def allowedFoundationAxiom (name : Name) : Bool :=
 run_cmd do
   let expected : List String := ["LeanNewtonDerivation",
     "LeanNewtonDerivation.Phase", "LeanNewtonDerivation.Release",
-    "LeanNewtonDerivation.Gradient"]
+    "LeanNewtonDerivation.Gradient", "LeanNewtonDerivation.Adjacent",
+    "LeanNewtonDerivation.ObserverBridge", "LeanNewtonDerivation.OccupiedBackground",
+    "LeanNewtonDerivation.OccupiedBalance"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -44,3 +46,16 @@ run_cmd do
 #print axioms LeanNewton.contrast
 #print axioms LeanNewton.radial_limit
 #print axioms LeanNewton.far_release
+#print axioms LeanNewton.diagonal_gradient
+#print axioms LeanNewton.adjacent_clock
+#print axioms LeanNewton.transfer
+#print axioms LeanNewton.occupiedState_background
+#print axioms LeanNewton.occupiedState_nonstationary
+#print axioms LeanNewton.occupiedState_gradient_formula
+#print axioms LeanNewton.pointHistories_occupied
+#print axioms LeanNewton.pointHistories_nonstationary
+#print axioms LeanNewton.occupiedChiGradient_formula
+#print axioms LeanNewton.occupiedChiGradient_positive
+#print axioms LeanNewton.balanceTerm_decomposition
+#print axioms LeanNewton.threshold_with_occupied_background
+#print axioms LeanNewton.occupied_background_alone_does_not_close_threshold

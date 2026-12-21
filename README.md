@@ -4,7 +4,29 @@ Can a freely released material probe acquire the acceleration predicted by
 the clock signal of a weak source? This is the **GR-MOTION** project in
 [C19Workspace](https://github.com/gpartin/C19Workspace). Free fall remains open.
 
+## Electron motion
+
+[The electron packet](Electron/README.md) now uses the positive centered
+phase at each momentum. Its excess charge starts at rest, and the
+source-free control remains centered by symmetry. The first sourced
+update produces inverse-square asymmetry in one field component.
+Reversing the release sign reverses this asymmetry while the center
+stays on the same trajectory. The exact motion test uses the current
+between the even and odd parts of the area field. For weak far-field
+release the [extracted inverse-square term](Electron/PairDirection.lean)
+points outward. Its contribution alone leaves the full sign open.
+The [time-average bound](Electron/Duration.lean) gives a necessary
+condition for sustained acceleration.
+
 ## What Lean establishes
+
+* [ObserverBridge](LeanNewtonDerivation/ObserverBridge.lean) imports the
+  accepted optical-observer result from `LeanMetricDerivation` at the pinned
+  commit `baecb6ed73140d018e817291b609d29e85c48594`. The reusable theorem
+  `LeanNewton.Observer.opticalReadout` supplies the optical metric, interval
+  law and speed-limit readout for a fixed background. This is an observer
+  readout only. It does not add a force, change the v40.5 action, or identify
+  the optical metric with material motion.
 
 * [Phase](LeanNewtonDerivation/Phase.lean) reads the phase advance of the
   populated background directly from two adjacent native Ψ samples. At every
@@ -23,10 +45,98 @@ the clock signal of a weak source? This is the **GR-MOTION** project in
   coefficient of the existing clock response in lattice normalization.
   The distance hypotheses are geometric. An inhabitant's material ruler
   and trajectory are still needed to interpret this as acceleration.
+* [Adjacent](LeanNewtonDerivation/Adjacent.lean) proves the inverse-square
+  limit for consecutive sites along a diagonal. The proof bounds the error
+  after differencing the rescaled Fourier integrals. It uses no band average.
+* The [local motion companion](Companion/README.md) applies this theorem to
+  the actual initial acceleration of a two-site excess-charge center using
+  a clock on the same evolving substrate. The unpushed reference preparation
+  moves inward for weak positive sources. Other phase choices can suppress
+  or reverse the response. At sufficiently large transverse amplitude the
+  signed center speeds up for a second interval. The outer contribution
+  becomes negative in that regime, so the center can misrepresent body motion.
+  The companion uses unpublished Lensing work and has its own verification
+  command.
 
-The next proof must connect a localized disturbance to coupled Ψ and χ
-evolution and bound the effect of release phase on its measured motion.
+[The collective preparation](Companion/README.md#collective-response-on-the-populated-background)
+gives an inverse-square increase of inward material current on a
+radial link in the weak limit. The [closed-surface proof](Companion/CollectiveShell.lean)
+also finds positive net inward current changes around the source.
+The observation windows can grow with the prepared region. Neither
+result identifies that current with translation of a compact body.
+
+[The post-release extension](Companion/FarMotion.lean) derives a positive
+inverse-square coefficient for the first rebound per squared transverse
+amplitude. Doubling that amplitude gives a ratio tending to four. The
+actual response has no common positive coefficient in this weak limit.
+See [the assumptions and order of limits](Companion/README.md).
+
+For the weaker transverse release, Lean now proves the center starts at
+rest and moves inward, with nonnegative excess at every site through
+layer three. Only an arbitrarily small fraction reaches the neighboring
+shell. For diagonal indices n ≥ 2 the second step is outward. [The net displacement proof](Companion/Overshoot.lean)
+shows that the return carries the center past release by more than 5%
+of the initial inward distance, even for arbitrarily small fractional
+leakage. [FirstMean](Companion/FirstMean.lean) bounds that overshoot
+strictly below 80% of the inward excursion. The mean of the four positions
+at layers 0 through 3 lies inward, although the last position lies outward.
+These are equally weighted lattice layers. Removing the source leaves the center fixed at every layer.
+[The all-time comparison](Companion/NoReturn.lean) rules out
+exact repeats of the signed center after initial rest except possibly
+at a countable set of amplitudes for each sufficiently weak positive
+source. The [sourced reflection bound](Companion/MirrorWindow.lean)
+and [weak response](Companion/WeakHistory.lean) include the growing
+exterior. The [fourth reading](Companion/README.md#fourth-reading-on-the-same-weak-release)
+points inward again for n at least 3, more than twice as far from release
+as the first inward move. [KernelClosure](Companion/KernelClosure.lean)
+verifies all 55 integer inequalities in Lean.
+See [verification scope](Companion/README.md#signed-fourth-coefficient).
+Long-term drift and continuing material localization remain open.
+The one-link case overlaps the source's site and is outside this sign proof.
 See [stages and assumptions](STAGES.md) and the [unchanged v40.5 action](FRAMEWORK.md).
+
+[The clock-weighted proof](Companion/ClockBias.lean) covers the first
+two moving intervals. The nearby chi clock gives a mean inward offset
+greater than 9% of the first inward excursion, even though the second
+endpoint lies outside the starting position. This result is independent
+of the fourth-layer calculations. [The extension](Companion/Persistent.lean)
+retains the 9% bound through layer four. Positions include the surrounding
+fields and use the diagonal lattice chart.
+
+[The all-window result](Companion/Balance.lean) concerns equally spaced
+samples. One can choose a single arbitrarily weak probe for which no
+finite sum of offsets that includes a layer from two onward is exactly
+zero. This permits negative sums as well as positive ones.
+
+[The clock-weighted persistence test](Companion/README.md#persistence-of-the-clock-weighted-mean)
+uses the full field current. Erasing the inward average requires a
+clock-weighted root-mean-square setback from layer four larger than twice
+the first inward excursion. Whether this happens remains open. Independent
+symbolic coefficients favor persistence through layer eight for n >= 7.
+[Layer six](ProofParts/Through6.lean) covers all 313 radius-four columns.
+For n >= 5, the signed center first moves inward, reverses past its
+starting point at layer three and returns more than twice the first
+inward displacement at each of layers four, five and six.
+[Amplitude robustness](Companion/BandBias.lean) proves these signs and
+the positive prefix clock means throughout a small positive amplitude
+interval at each sufficiently weak positive source. The interval may
+depend on the source, separation, leakage budget and horizon.
+[The variable-radius theorem](Companion/RadiusMotion.lean) now reduces
+the later signs to finite integer comparisons at every added radius.
+Its single-release guarantee applies within the chosen finite window.
+
+[One common weak release](Companion/JointRelease.lean) combines the
+through-six motion with an absolute leakage bound over any prescribed
+finite horizon and an inverse-square estimate for the first acceleration
+at small nonzero source strength. The concentration cutoff may shrink
+with the horizon. The late sign still requires control of the inner-site
+gain and the first moment outside the original pair. See the
+[scope and quantifiers](Companion/README.md#one-release-for-concentration-initial-acceleration-and-inward-bias).
+
+[Turning points](Companion/README.md#is-there-a-gain-on-every-complete-oscillation)
+compare successive inward maxima. The first completed cycle must advance
+if it completes. The all-cycle theorem identifies the exact condition on
+the full native current. Its persistence on the weak release remains open.
 
 ## Reproduce
 
@@ -39,11 +149,57 @@ python -B verify.py
 
 From a pinned C19Workspace checkout with its shared packages configured, run
 `python -X utf8 c19.py verify LeanNewtonDerivation` instead. Verification builds
-every project module and audits all local declarations for dependencies outside
+every standalone library module and audits all local declarations for dependencies outside
 the standard Lean foundations. The discovery workflow indexes published proofs.
 The Lean verification command runs separately.
 
 The [gravity proof](https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d)
-provides the source and clock limit. [C19Core](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481)
-provides the native variational dynamics and centered recurrence. The audit
-and verification scripts adapt the MIT-licensed gravity project tooling.
+provides the source and clock limit. [C19Core](https://github.com/gpartin/C19Core/tree/0bf8f898a7d44ce08b3eb03e52262fed489e6a40)
+provides the native variational dynamics, centered recurrence, and the
+occupied-background contract. The audit and verification scripts adapt the
+MIT-licensed gravity project tooling.
+
+## Occupied-background contract
+
+The Newton development now consumes C19Core at commit
+`0bf8f898a7d44ce08b3eb03e52262fed489e6a40`, which adds an action-level
+certificate for a populated substrate. `LeanNewtonDerivation.OccupiedBackground`
+repackages the existing two-field native state without adding a field or force.
+It proves:
+
+* positive native Ψ density implies `LeanDirac.OccupiedMatterBackground`;
+* the existing positive-density point histories satisfy that contract; and
+* at every occupied site, the v40.5 chi=19 reference configuration has a
+  strictly positive derivative of the local action potential, exactly
+  `19 * rho` for local matter density `rho`.
+
+This is the precise meaning of “the system needs energy to work” here: matter
+occupancy makes the chi reference nonstationary, so the native equations can
+transfer energy into chi motion. It is not an external energy injection and it
+does not by itself prove a center-of-charge acceleration or Newtonian gravity.
+The full `pairTerm + balanceTerm` sign gate remains open. If the current
+electron packet cannot meet the occupied-background premise, the contract
+supports changing the prepared background rather than changing v40.5.
+
+## Balance bridge status
+
+`LeanNewtonDerivation.OccupiedBalance` now records exactly what the occupied
+background result does and does not supply. It defines the local contribution
+`occupiedChiGradient / 19`, proves the exact decomposition
+
+    balance = contribution + occupiedBalanceResidual balance contribution
+
+and rewrites the material threshold as
+
+    -pair < contribution + residual.
+
+It also proves that, for arbitrary `pair` and `contribution`, some residual can
+fail that inequality. Therefore a positive occupied-background chi gradient is
+not itself a proof of inward electron motion: the remaining native bond/current
+term must be derived and bounded for an admissible coupled packet. No theorem
+currently identifies the abstract residual with `Electron.Wave.balanceTerm`.
+The existing `Electron.Extract` source depends on a separate generated
+`ProofParts`/lensing build and is therefore not imported into this standalone
+library; registering it would make the Newton build depend on that entire
+certificate tree. This is an integration boundary to resolve in a dedicated
+port, not a failed background and not a reason to alter the v40.5 action.

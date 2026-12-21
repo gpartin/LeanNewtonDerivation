@@ -9,7 +9,7 @@ modules = [name] + sorted(".".join(f.relative_to(root).with_suffix("").parts)
                          for f in (root / name).rglob("*.lean"))
 lake = ["lake", *sys.argv[1:]]
 # Avoid simultaneous large mathlib imports on memory-limited machines.
-for target in [name + ".Gradient", name + ".Release", name]:
+for target in [name + ".Adjacent", name + ".Release", name]:
     subprocess.run(lake + ["build", target], check=True, cwd=root)
 out = subprocess.run(lake + ["env", "lean", "-DwarningAsError=true", "Audit.lean"], cwd=root,
                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
