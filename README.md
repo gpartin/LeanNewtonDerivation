@@ -233,3 +233,20 @@ not yet derive the local balance equation from the full v40.5 centered update,
 identify the electron `balanceTerm` with this native current, or prove a net
 inward acceleration. They are therefore a proved transport identity, not a
 Newton closure.
+
+`LeanNewtonDerivation.CenteredBalance` goes one step closer to the native
+update. For a complex C3 channel whose centered acceleration is the sum of a
+phase-covariant local term and the directed C19 spatial term, Lean proves the
+exact half-step local balance law. Its charge is
+
+    q^(m+1/2)_i = Im(<psi^m_i, psi^(m+1)_i>) / dt,
+
+and its bond current is
+
+    J_(i -> j) = -2 w_ij Im(<psi^m_i, psi^m_j>).
+
+The theorem also proves that the first moment decreases exactly when the
+directed current moment is negative. This is a channel-level centered-update
+result. The full nonlinear v40.5 area force has not yet been shown to satisfy
+this Laplacian-plus-phase-covariant decomposition, and no inward sign is
+therefore claimed.

@@ -149,5 +149,18 @@ theorem first_moment_increment_zero_of_zero_current
   rw [show bondCurrentMoment coordinate current = 0 by simp [bondCurrentMoment, hzero]] at h
   linarith
 
+theorem first_moment_decreases_iff_negative_current_moment
+    (coordinate chargePrev chargeNext : Site → ℝ)
+    (current : Site → Site → ℝ)
+    (hbalance : localCurrentBalance chargePrev chargeNext current)
+    (hanti : ∀ i j, current i j = -current j i) :
+    firstMoment coordinate chargeNext < firstMoment coordinate chargePrev ↔
+      bondCurrentMoment coordinate current < 0 := by
+  rw [show firstMoment coordinate chargeNext < firstMoment coordinate chargePrev ↔
+      firstMoment coordinate chargeNext - firstMoment coordinate chargePrev < 0 by
+        constructor <;> intro h <;> linarith]
+  rw [first_moment_increment coordinate chargePrev chargeNext current hbalance hanti]
+  constructor <;> intro h <;> linarith
+
 end LeanNewton
 end

@@ -90,9 +90,14 @@ continuity proof. `Continuity` now proves, under an explicit local balance
 assumption, total-charge conservation and the exact finite-lattice first-moment
 increment from that antisymmetric current. It does not derive the balance
 assumption from the action, so it is not yet a material-motion or Newton
-theorem. The next required bridge is to derive `localCurrentBalance` from the
-actual v40.5 centered update for the chosen native material readout, then
-compare that readout with the electron `balanceTerm`.
+theorem. `CenteredBalance` now derives the local balance law exactly for a C3
+channel whose centered acceleration is decomposed into a phase-covariant local
+term plus the directed C19 spatial term. It also reduces inward first-moment
+motion to the sign of the current moment. The full nonlinear v40.5 area force
+has not yet been proved to have that decomposition, so this is still a channel
+bridge rather than a material-motion or Newton theorem. The next required
+bridge is to derive the corresponding decomposition for the chosen native
+material readout, then compare that readout with the electron `balanceTerm`.
 
 The next required theorem after that is a non-circular comparison between the observer's
 clock gradient and the full native center acceleration. `Electron.Wave.firstGravity`

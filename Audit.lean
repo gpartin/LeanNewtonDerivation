@@ -17,7 +17,7 @@ run_cmd do
     "LeanNewtonDerivation.Gradient", "LeanNewtonDerivation.Adjacent",
     "LeanNewtonDerivation.ObserverBridge", "LeanNewtonDerivation.OccupiedBackground",
     "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent",
-    "LeanNewtonDerivation.Continuity"]
+    "LeanNewtonDerivation.Continuity", "LeanNewtonDerivation.CenteredBalance"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -67,3 +67,5 @@ run_cmd do
 #print axioms LeanNewton.total_charge_conserved
 #print axioms LeanNewton.first_moment_increment
 #print axioms LeanNewton.first_moment_increment_zero_of_zero_current
+#print axioms LeanNewton.first_moment_decreases_iff_negative_current_moment
+#print axioms LeanNewton.centered_phase_balance_of_spatial_force
