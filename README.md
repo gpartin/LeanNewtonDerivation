@@ -203,3 +203,22 @@ The existing `Electron.Extract` source depends on a separate generated
 library; registering it would make the Newton build depend on that entire
 certificate tree. This is an integration boundary to resolve in a dedicated
 port, not a failed background and not a reason to alter the v40.5 action.
+
+## Native current algebra
+
+`LeanNewtonDerivation.MaterialCurrent` adds the first reusable transport
+observable directly on the v40.5 native fields. It defines
+
+    W_i = chi_i wedge psi_i
+
+and the directed C19 bond readout
+
+    J_(i -> j) = -(2 w_ij / chi0^2) Im(<W_i, W_j>).
+
+Lean proves that reversing a bond reverses this current exactly, and that the
+current is zero when the two endpoint area fields differ by a real multiple
+(in particular, when they are equal). These are algebraic identities from the
+native complex fields and C19 bond weight; they are not an imposed motion rule.
+They are the required local ingredients for a later continuity and
+center-of-charge theorem. They do not yet identify the electron `balanceTerm`
+or prove a net inward acceleration.

@@ -83,6 +83,10 @@ background and re-prove the contract; do not modify the v40.5 action.
 
 The observer bridge is now compiled locally. It closes the dependency and
 provenance question for optical measurements, not the material-motion gate.
+`MaterialCurrent` now supplies the native directed bond observable, proves
+exact bond antisymmetry, and proves zero current for equal-area (or real
+multiple) endpoints. This is the local transport algebra needed before a
+continuity proof; it does not identify the electron `balanceTerm`.
 The next required theorem is a non-circular comparison between the observer's
 clock gradient and the full native center acceleration. `Electron.Wave.firstGravity`
 already decomposes that acceleration into `pairTerm + balanceTerm`; the weak

@@ -16,7 +16,7 @@ run_cmd do
     "LeanNewtonDerivation.Phase", "LeanNewtonDerivation.Release",
     "LeanNewtonDerivation.Gradient", "LeanNewtonDerivation.Adjacent",
     "LeanNewtonDerivation.ObserverBridge", "LeanNewtonDerivation.OccupiedBackground",
-    "LeanNewtonDerivation.OccupiedBalance"]
+    "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -59,3 +59,6 @@ run_cmd do
 #print axioms LeanNewton.balanceTerm_decomposition
 #print axioms LeanNewton.threshold_with_occupied_background
 #print axioms LeanNewton.occupied_background_alone_does_not_close_threshold
+#print axioms LeanNewton.nativeBondCurrent_reverse
+#print axioms LeanNewton.nativeBondCurrent_zero_of_real_multiple
+#print axioms LeanNewton.nativeBondCurrent_zero_of_equal_area
