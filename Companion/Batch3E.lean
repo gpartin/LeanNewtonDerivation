@@ -1,0 +1,8 @@
+import Companion.BatchChunks
+import Companion.BatchWeights
+open Lean Meta Elab Tactic
+namespace LeanNewton.Weak.Drift.Certificate.Cert.Finite
+open LeanEinstein LeanEinstein.Stage2 Stage1Native
+set_option maxRecDepth 65536
+set_option maxHeartbeats 100000000
+bounded_slice 3 109 13

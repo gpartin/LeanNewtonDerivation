@@ -1,0 +1,29 @@
+namespace LeanNewton.Weak.Drift.Certificate.Cert.Finite
+theorem paid_all_seven : coveredPair (columns 5) := by check_pairs
+end LeanNewton.Weak.Drift.Certificate.Cert.Finite
+
+noncomputable section
+namespace LeanNewton.Weak.Drift.Cycles
+open LeanNewton.Motion Filter Topology Certificate.Cert Certificate.Cert.Finite
+
+theorem seventh_inward (n : ℕ) (hn : 5 < n) :
+    ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ᶠ a : ℝ in 𝓝[>] 0,
+      track n a s 5 < track n a s 7 := by
+  obtain ⟨cols,center⟩ := real_inputs paid_all_seven
+  filter_upwards [clear_seven n hn cols center] with s good
+  filter_upwards [good] with a h
+  exact h.1
+
+theorem seventh_release (N : ℕ) {ε η : ℝ} (he : 0 < ε) (e : 0 < η) :
+    ∀ᶠ n : ℕ in atTop, ∀ᶠ s : ℝ in 𝓝[>] 0,
+      ∀ δ : ℝ, 0 < δ → ∃ a : ℝ, 0 < a ∧ a < δ ∧ Joint n 4 N s a ε η ∧
+        Verdict (track n a s) (crossTerm n a s) ∧ track n a s 4 < track n a s 5 ∧
+        track n a s 5 < track n a s 7 ∧
+        (¬ Advances (track n a s) ↔ ∃ i k, 7 ≤ k ∧ Miss (track n a s) i k) :=
+  joint_seventh paid_all_seven N he e
+
+end LeanNewton.Weak.Drift.Cycles
+end
+#print axioms LeanNewton.Weak.Drift.Certificate.Cert.Finite.paid_all_seven
+#print axioms LeanNewton.Weak.Drift.Cycles.seventh_inward
+#print axioms LeanNewton.Weak.Drift.Cycles.seventh_release

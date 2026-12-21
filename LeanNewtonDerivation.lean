@@ -1,2 +1,6 @@
 import LeanNewtonDerivation.Gradient
 import LeanNewtonDerivation.Release
+import LeanNewtonDerivation.Adjacent
+import LeanNewtonDerivation.ObserverBridge
+import LeanNewtonDerivation.OccupiedBackground
+import LeanNewtonDerivation.OccupiedBalance
