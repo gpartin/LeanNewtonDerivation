@@ -274,3 +274,10 @@ to choose a compatible previous layer/velocity (or a larger periodic
 phase-gradient family) and prove that the negative current moment persists
 under the full action-derived centered update. The current theorem does not
 establish sustained attraction or Newtonian gravity.
+
+The same module now constructs `twoSiteTurningPrevious h` by applying the
+native inverse centered map to the candidate. Lean proves that one free
+v40.5 update returns exactly to the phase-twisted state, so the inward moment
+persists for that first centered interval with a compatible previous layer.
+This is a turning-point history, not a multi-step stability theorem: the next
+interval still requires a persistence or mode-dispersion proof.

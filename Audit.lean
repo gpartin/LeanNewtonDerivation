@@ -74,3 +74,5 @@ run_cmd do
 #print axioms LeanNewton.two_site_phase_twist_native_moment_inward
 #print axioms LeanNewton.two_site_phase_twist_not_stationary
 #print axioms LeanNewton.two_site_phase_twist_v40_5_acceleration_nonzero
+#print axioms LeanNewton.two_site_turning_step_returns_candidate
+#print axioms LeanNewton.two_site_turning_current_moment_persists

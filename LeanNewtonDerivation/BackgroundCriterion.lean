@@ -1,5 +1,6 @@
 import LeanNewtonDerivation.MaterialCurrent
 import C19Core.Force
+import C19Core.Step
 
 noncomputable section
 
@@ -124,6 +125,30 @@ theorem two_site_phase_twist_v40_5_acceleration_nonzero :
     rw [hdir] at hreal
     exact hreal
   exact two_site_phase_twist_not_stationary hvariation
+
+/-!
+The next construction embeds the candidate in a genuinely compatible pair of
+centered-update layers.  It is the native turning-point history: the previous
+layer is obtained by applying the inverse centered map to the candidate, so no
+external force or post-step correction is introduced.
+-/
+
+def twoSiteTurningPrevious (h : ℝ) : State Bool :=
+  LeanGauge.advance h (c19Bond twoSiteGeometry) twoSiteState twoSiteState
+
+theorem two_site_turning_step_returns_candidate (h : ℝ) :
+    LeanGauge.advance h (c19Bond twoSiteGeometry)
+      (twoSiteTurningPrevious h) twoSiteState = twoSiteState := by
+  exact LeanGauge.advance_reverse h (c19Bond twoSiteGeometry)
+    twoSiteState twoSiteState
+
+theorem two_site_turning_current_moment_persists (h : ℝ) :
+    directedCurrentMoment twoSiteGeometry
+      (LeanGauge.advance h (c19Bond twoSiteGeometry)
+        (twoSiteTurningPrevious h) twoSiteState)
+      twoSiteCoordinate = -(96 : ℝ) / 361 := by
+  rw [two_site_turning_step_returns_candidate]
+  exact two_site_phase_twist_native_moment
 
 end LeanNewton
 end
