@@ -1719,3 +1719,13 @@ must be shown to survive free coupled evolution.
    sharply isolated: prove from the v40.5 centered update that the relative
    phase stays in this positive-imaginary sector for more than the turning
    interval. The family law itself is not being substituted for that proof.
+
+7. **One-step closure test — REFUTED for the fixed-amplitude release.**
+   `two_site_phase_family_not_closed_one_step` proves that the candidate used
+   as both committed layers at `h = 1` leaves the fixed-amplitude phase family
+   after one free v40.5 update. The proof uses the exact nonzero transverse Ψ
+   acceleration and the family's unchanged false-site component. This closes
+   the logical question for this seed: its positive current sign cannot be
+   promoted to multi-step persistence by assuming family closure. A different
+   freely evolving mode (with its actual amplitude and previous layer) is still
+   needed before any sustained inward-motion claim.

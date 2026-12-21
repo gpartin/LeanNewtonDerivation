@@ -193,6 +193,39 @@ theorem two_site_phase_moment_inward_of_positive_imag (z : ℂ)
   rw [two_site_phase_moment_formula]
   nlinarith
 
+/-!
+The fixed-amplitude phase family is not closed by the full centered update at
+the simplest release.  With the candidate used above as both committed layers,
+the false-site transverse Ψ acceleration is nonzero, while every member of the
+phase family has the same false-site Ψ component.  Thus one free v40.5 update
+leaves the family; the inward-current sign theorem is a kinematic result, not a
+multi-step solution theorem.
+-/
+
+theorem two_site_phase_family_not_closed_one_step :
+    ∀ z : ℂ,
+      LeanGauge.advance 1 (c19Bond twoSiteGeometry) twoSiteState twoSiteState ≠
+        twoSitePhaseState z := by
+  intro z hEq
+  have hcomp := congrArg (fun s : State Bool => s.psi false 1) hEq
+  have hcomp' :
+      2 * twoSiteState.psi false 1 - twoSiteState.psi false 1 +
+          (1 : ℂ)^2 *
+            (LeanGauge.acceleration twoSiteState (c19Bond twoSiteGeometry)).psi false 1 =
+        (twoSitePhaseState z).psi false 1 := by
+    simpa [LeanGauge.advance] using hcomp
+  have hcurr : twoSiteState.psi false 1 = (1 : ℂ) := by
+    simp [twoSiteState, basis]
+  have hnext : (twoSitePhaseState z).psi false 1 = (1 : ℂ) := by
+    simp [twoSitePhaseState, basis]
+  rw [hcurr, hnext] at hcomp'
+  have hzero :
+      (LeanGauge.acceleration twoSiteState (c19Bond twoSiteGeometry)).psi false 1 = 0 := by
+    have hsub := congrArg (fun w : ℂ => w - 1) hcomp'
+    norm_num [sub_eq_add_neg, add_assoc, add_comm] at hsub
+    exact hsub
+  exact two_site_phase_twist_v40_5_acceleration_nonzero hzero
+
 
 end LeanNewton
 end

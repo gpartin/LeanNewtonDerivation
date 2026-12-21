@@ -292,3 +292,14 @@ sign, not only the quarter-turn `z = I`. This is the correct mode criterion
 for a rotating background. It remains conditional until the full v40.5 update
 is shown to keep the evolving state inside this phase family with positive
 relative imaginary part.
+
+That closure test now has an exact negative result for the simplest release:
+`two_site_phase_family_not_closed_one_step` proves that, with the candidate
+used as both committed layers and `h = 1`, the next freely updated state is
+not any member of the fixed-amplitude family. The reason is the already-proved
+nonzero false-site transverse Ψ acceleration, while every family member keeps
+that component equal to one. The inward current formula therefore remains a
+valid instantaneous/kinematic criterion, but it is not a multi-step dynamical
+solution. No sustained attraction or Newtonian closure is claimed from this
+counterexample; the next search must use a different amplitude/velocity or
+rotating normal mode rather than hold this family fixed.
