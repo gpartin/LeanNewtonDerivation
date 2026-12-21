@@ -226,6 +226,23 @@ theorem two_site_phase_family_not_closed_one_step :
     exact hsub
   exact two_site_phase_twist_v40_5_acceleration_nonzero hzero
 
+set_option maxHeartbeats 2000000 in
+theorem two_site_phase_twist_chi_imaginary_response_differs :
+    (LeanGauge.acceleration twoSiteState (c19Bond twoSiteGeometry)).chi false 0 ≠
+      (LeanGauge.acceleration twoSiteState (c19Bond twoSiteGeometry)).chi true 0 := by
+  intro hzero
+  have himag := congrArg Complex.im hzero
+  norm_num [LeanGauge.acceleration, LeanGauge.force, LeanGauge.probe,
+    substratePotentialFirstVariation, substrateSitePotentialFirstVariation,
+    substrateRadialWellFirstVariation, exteriorAreaBondFirstVariation,
+    substrateChiSpringBondFirstVariation, bondAreaDifference,
+    bondAreaFirstVariation, wedgeFirstVariation, wedgeSecondVariation,
+    chiBondDifference, chiBondFirstVariation, c3RealPair, c3Zero,
+    twoSiteState, twoSiteGeometry, c19Bond, c19Weight, stateLine,
+    c3Line, c3Add, c3ScaleReal, difference, wedge, basis, density, chi0,
+    Fintype.sum_bool, Fintype.sum_prod_type, Fin.sum_univ_succ,
+    Complex.normSq] at himag
+
 
 end LeanNewton
 end

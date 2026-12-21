@@ -303,3 +303,9 @@ valid instantaneous/kinematic criterion, but it is not a multi-step dynamical
 solution. No sustained attraction or Newtonian closure is claimed from this
 counterexample; the next search must use a different amplitude/velocity or
 rotating normal mode rather than hold this family fixed.
+
+The exact χ response identifies the missing coordinates: Lean also proves
+`two_site_phase_twist_chi_imaginary_response_differs`. The two sites acquire
+different imaginary χ accelerations under the full action. Therefore any
+closed mode must allow a site-dependent complex χ response (or an equivalent
+rotating eigenmode); equal real χ at both sites cannot be the complete mode.
