@@ -16,7 +16,8 @@ run_cmd do
     "LeanNewtonDerivation.Phase", "LeanNewtonDerivation.Release",
     "LeanNewtonDerivation.Gradient", "LeanNewtonDerivation.Adjacent",
     "LeanNewtonDerivation.ObserverBridge", "LeanNewtonDerivation.OccupiedBackground",
-    "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent"]
+    "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent",
+    "LeanNewtonDerivation.Continuity"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -62,3 +63,7 @@ run_cmd do
 #print axioms LeanNewton.nativeBondCurrent_reverse
 #print axioms LeanNewton.nativeBondCurrent_zero_of_real_multiple
 #print axioms LeanNewton.nativeBondCurrent_zero_of_equal_area
+#print axioms LeanNewton.current_double_sum_zero
+#print axioms LeanNewton.total_charge_conserved
+#print axioms LeanNewton.first_moment_increment
+#print axioms LeanNewton.first_moment_increment_zero_of_zero_current

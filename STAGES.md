@@ -86,8 +86,15 @@ provenance question for optical measurements, not the material-motion gate.
 `MaterialCurrent` now supplies the native directed bond observable, proves
 exact bond antisymmetry, and proves zero current for equal-area (or real
 multiple) endpoints. This is the local transport algebra needed before a
-continuity proof; it does not identify the electron `balanceTerm`.
-The next required theorem is a non-circular comparison between the observer's
+continuity proof. `Continuity` now proves, under an explicit local balance
+assumption, total-charge conservation and the exact finite-lattice first-moment
+increment from that antisymmetric current. It does not derive the balance
+assumption from the action, so it is not yet a material-motion or Newton
+theorem. The next required bridge is to derive `localCurrentBalance` from the
+actual v40.5 centered update for the chosen native material readout, then
+compare that readout with the electron `balanceTerm`.
+
+The next required theorem after that is a non-circular comparison between the observer's
 clock gradient and the full native center acceleration. `Electron.Wave.firstGravity`
 already decomposes that acceleration into `pairTerm + balanceTerm`; the weak
 far-field theorem `pairOutward` proves the extracted pair term is outward.

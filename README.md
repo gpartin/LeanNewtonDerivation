@@ -220,5 +220,16 @@ current is zero when the two endpoint area fields differ by a real multiple
 (in particular, when they are equal). These are algebraic identities from the
 native complex fields and C19 bond weight; they are not an imposed motion rule.
 They are the required local ingredients for a later continuity and
-center-of-charge theorem. They do not yet identify the electron `balanceTerm`
-or prove a net inward acceleration.
+center-of-charge theorem. `LeanNewtonDerivation.Continuity` now supplies that
+finite-lattice algebraic bridge conditionally: assuming the local charge
+balance equation and the antisymmetric bond current, it proves total-charge
+conservation and the exact first-moment increment
+
+    firstMoment(next) - firstMoment(previous)
+      = bondCurrentMoment / 2.
+
+The factor one-half is the directed-bond endpoint pairing. These theorems do
+not yet derive the local balance equation from the full v40.5 centered update,
+identify the electron `balanceTerm` with this native current, or prove a net
+inward acceleration. They are therefore a proved transport identity, not a
+Newton closure.
