@@ -1674,3 +1674,28 @@ radius. Neither that bound on area nor a sign of the total current
 along the growing windows in Wave.comparison has been established.
 Do not equate vanishing mean acceleration with zero velocity or a
 failure of finite-duration attraction. No layer runs or simulations.
+
+## Background search result (required Stage 3 diagnostic)
+
+The first background search is formalized in
+`LeanNewtonDerivation.BackgroundCriterion`.
+
+1. **Exact inward-current candidate — PROVED.** A two-site C19 geometry with
+   a quarter-turn Psi phase between the sites has native directed current
+   moment `-96/361`, hence a strict inward sign in the declared coordinate.
+   This uses the actual `W = chi ∧ psi` readout and C19 weights; it does not
+   add a motion rule.
+2. **Full-action stationarity check — PROVED FALSE for this candidate.** The
+   complete v40.5 first variation in a local Psi scaling direction is nonzero,
+   and the corresponding native acceleration component is nonzero. The state
+   is not an equilibrium or frozen background; it is only an exact moving-
+   background seed.
+3. **Next required implication.** Construct a compatible previous layer or
+   velocity for this phase-twisted seed, or generalize it to a periodic
+   phase-gradient family, and prove persistence of the negative current moment
+   under the full v40.5 centered update. If persistence fails, record this
+   candidate as a counterexample and search the next phase/amplitude family.
+
+This narrows the background problem without claiming Newtonian closure: an
+inward algebraic current can coexist with nonzero native forces, and the sign
+must be shown to survive free coupled evolution.

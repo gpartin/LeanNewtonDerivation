@@ -250,3 +250,27 @@ directed current moment is negative. This is a channel-level centered-update
 result. The full nonlinear v40.5 area force has not yet been shown to satisfy
 this Laplacian-plus-phase-covariant decomposition, and no inward sign is
 therefore claimed.
+
+## Background-criterion screening
+
+`LeanNewtonDerivation.BackgroundCriterion` adds the first exact background
+screening result. On a two-site C19 geometry in which every directed stencil
+step crosses the sites, chi is the real unit `basis 0` and psi is `basis 1` on
+one site and `I • basis 1` on the other. The native area fields then differ by
+a quarter-turn phase. Lean evaluates the complete directed C19 current moment
+and proves
+
+    directedCurrentMoment = -96 / 361 < 0.
+
+With the declared coordinate orientation this is the required inward sign.
+This is exact v40.5 native-current algebra, not a fitted force, external
+potential, or simulation.
+
+The same file varies the complete v40.5 action in a local Psi scaling direction
+and proves the first variation is nonzero. Equivalently, the candidate's
+native acceleration at release is nonzero. This state is therefore a moving-
+background seed, not an equilibrium background. The next required result is
+to choose a compatible previous layer/velocity (or a larger periodic
+phase-gradient family) and prove that the negative current moment persists
+under the full action-derived centered update. The current theorem does not
+establish sustained attraction or Newtonian gravity.

@@ -1,0 +1,129 @@
+import LeanNewtonDerivation.MaterialCurrent
+import C19Core.Force
+
+noncomputable section
+
+namespace LeanNewton
+
+open BigOperators
+open LeanDirac
+
+/-!
+# A concrete phase-twisted background candidate
+
+This is an exact algebraic screening candidate, not a claimed solution of the
+v40.5 equations.  The two-site geometry makes every C19 step cross the two
+sites.  The chi field is fixed and real while the psi field differs by a phase
+of `I`; consequently the native area current has a definite directed moment.
+The theorem below establishes the sign before any dynamical admissibility test.
+-/
+
+def twoSiteGeometry : C19Lattice Bool where
+  neighbor := fun site _ => !site
+  neighbor_reverse := by
+    intro site direction
+    simp
+
+def twoSiteCoordinate : Bool → ℝ := fun site => if site then 1 else 0
+
+def twoSiteState : State Bool where
+  chi := fun _ => basis 0
+  psi := fun site => if site then Complex.I • basis 1 else basis 1
+
+def twoSitePsiScaleDirection : State Bool where
+  chi := 0
+  psi := fun site => if site then c3Zero else basis 1
+
+def directedCurrentMoment (geometry : C19Lattice Bool)
+    (state : State Bool) (coordinate : Bool → ℝ) : ℝ :=
+  ∑ site, ∑ direction : C19Neighbor,
+    (coordinate (geometry.neighbor site direction) - coordinate site) *
+      nativeBondCurrent (c19Bond geometry (site, direction)) state
+
+theorem two_site_area_false :
+    areaField twoSiteState false = basis 0 := by
+  funext component
+  fin_cases component <;>
+    simp [areaField, twoSiteState, wedge, basis]
+
+theorem two_site_area_true :
+    areaField twoSiteState true = Complex.I • basis 0 := by
+  funext component
+  fin_cases component <;>
+    simp [areaField, twoSiteState, wedge, basis, smul_eq_mul]
+
+theorem two_site_native_current_false (direction : C19Neighbor) :
+    nativeBondCurrent (c19Bond twoSiteGeometry (false, direction)) twoSiteState =
+      -(2 * c19Weight direction / chi0 ^ 2) := by
+  unfold nativeBondCurrent
+  change -(2 * c19Weight direction / chi0 ^ 2) *
+      (inner (areaField twoSiteState false)
+        (areaField twoSiteState true)).im =
+    -(2 * c19Weight direction / chi0 ^ 2)
+  rw [two_site_area_false, two_site_area_true]
+  simp [LeanDirac.inner, basis]
+
+theorem two_site_native_current_true (direction : C19Neighbor) :
+    nativeBondCurrent (c19Bond twoSiteGeometry (true, direction)) twoSiteState =
+      2 * c19Weight direction / chi0 ^ 2 := by
+  unfold nativeBondCurrent
+  change -(2 * c19Weight direction / chi0 ^ 2) *
+      (inner (areaField twoSiteState true)
+        (areaField twoSiteState false)).im =
+    2 * c19Weight direction / chi0 ^ 2
+  rw [two_site_area_true, two_site_area_false]
+  simp [LeanDirac.inner, basis]
+
+theorem two_site_phase_twist_native_moment :
+    directedCurrentMoment twoSiteGeometry twoSiteState twoSiteCoordinate =
+      -(96 : ℝ) / 361 := by
+  unfold directedCurrentMoment
+  change (∑ site : Bool, ∑ direction : C19Neighbor,
+    ((if !site then 1 else 0) - (if site then 1 else 0)) *
+      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction)) twoSiteState) =
+    -(96 : ℝ) / 361
+  rw [Fintype.sum_bool]
+  simp [Bool.not_true, Bool.not_false]
+  simp_rw [two_site_native_current_false, two_site_native_current_true]
+  norm_num [chi0, c19Weight, Fin.sum_univ_succ]
+
+theorem two_site_phase_twist_native_moment_inward :
+    directedCurrentMoment twoSiteGeometry twoSiteState twoSiteCoordinate < 0 := by
+  rw [two_site_phase_twist_native_moment]
+  norm_num
+
+theorem two_site_phase_twist_not_stationary :
+    substratePotentialFirstVariation 19 twoSiteState
+      twoSitePsiScaleDirection (c19Bond twoSiteGeometry) ≠ 0 := by
+  norm_num [substratePotentialFirstVariation, substrateSitePotentialFirstVariation,
+    substrateRadialWellFirstVariation, exteriorAreaBondFirstVariation,
+    substrateChiSpringBondFirstVariation, bondAreaDifference,
+    bondAreaFirstVariation, wedgeFirstVariation, wedgeSecondVariation,
+    chiBondDifference, chiBondFirstVariation, c3RealPair, c3Zero,
+    twoSiteState, twoSitePsiScaleDirection, twoSiteGeometry, c19Bond,
+    c19Weight, stateLine, c3Line, c3Add, c3ScaleReal, difference,
+    wedge, basis, density, chi0, Fintype.sum_bool, Fintype.sum_prod_type,
+    Fin.sum_univ_succ,
+    Complex.normSq]
+
+theorem two_site_phase_twist_v40_5_acceleration_nonzero :
+    (LeanGauge.acceleration twoSiteState (c19Bond twoSiteGeometry)).psi false 1 ≠ 0 := by
+  intro hzero
+  have hreal := congrArg Complex.re hzero
+  have hvariation :
+      substratePotentialFirstVariation 19 twoSiteState
+        twoSitePsiScaleDirection (c19Bond twoSiteGeometry) = 0 := by
+    simp [LeanGauge.acceleration, LeanGauge.force] at hreal
+    have hdir :
+        ({ psi := LeanGauge.probe false 1 1, chi := 0 } : State Bool) =
+          twoSitePsiScaleDirection := by
+      congr 1
+      · funext site component
+        cases site <;> fin_cases component <;>
+          simp [LeanGauge.probe, c3Zero, basis]
+    rw [hdir] at hreal
+    exact hreal
+  exact two_site_phase_twist_not_stationary hvariation
+
+end LeanNewton
+end
