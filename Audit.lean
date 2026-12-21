@@ -76,3 +76,5 @@ run_cmd do
 #print axioms LeanNewton.two_site_phase_twist_v40_5_acceleration_nonzero
 #print axioms LeanNewton.two_site_turning_step_returns_candidate
 #print axioms LeanNewton.two_site_turning_current_moment_persists
+#print axioms LeanNewton.two_site_phase_moment_formula
+#print axioms LeanNewton.two_site_phase_moment_inward_of_positive_imag

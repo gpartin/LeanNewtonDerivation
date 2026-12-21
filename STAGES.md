@@ -1711,3 +1711,11 @@ must be shown to survive free coupled evolution.
    periodic phase-gradient or rotating mode whose compatible previous layer
    keeps the current sign for a nontrivial interval. A failure must be recorded
    as a counterexample rather than repaired by holding fields fixed.
+
+6. **Phase-family criterion — PROVED.** For
+   `twoSitePhaseState z`, Lean derives
+   `directedCurrentMoment = -(96/361) * Im(z)`. Every state with
+   `Im(z) > 0` is therefore inward. The remaining dynamical implication is
+   sharply isolated: prove from the v40.5 centered update that the relative
+   phase stays in this positive-imaginary sector for more than the turning
+   interval. The family law itself is not being substituted for that proof.

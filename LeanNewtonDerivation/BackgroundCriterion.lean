@@ -150,5 +150,49 @@ theorem two_site_turning_current_moment_persists (h : ℝ) :
   rw [two_site_turning_step_returns_candidate]
   exact two_site_phase_twist_native_moment
 
+/-!
+The phase-twisted seed belongs to a one-parameter family.  This separates the
+geometric current sign from the particular quarter-turn value and gives the
+mode condition needed for a later rotating-background proof.
+-/
+
+def twoSitePhaseState (z : ℂ) : State Bool where
+  chi := fun _ => basis 0
+  psi := fun site => if site then z • basis 1 else basis 1
+
+theorem two_site_phase_area_false (z : ℂ) :
+    areaField (twoSitePhaseState z) false = basis 0 := by
+  funext component
+  fin_cases component <;>
+    simp [areaField, twoSitePhaseState, wedge, basis]
+
+theorem two_site_phase_area_true (z : ℂ) :
+    areaField (twoSitePhaseState z) true = z • basis 0 := by
+  funext component
+  fin_cases component <;>
+    simp [areaField, twoSitePhaseState, wedge, basis, smul_eq_mul]
+
+theorem two_site_phase_moment_formula (z : ℂ) :
+    directedCurrentMoment twoSiteGeometry (twoSitePhaseState z)
+      twoSiteCoordinate = -(96 : ℝ) / 361 * z.im := by
+  unfold directedCurrentMoment
+  change (∑ site : Bool, ∑ direction : C19Neighbor,
+    ((if !site then 1 else 0) - (if site then 1 else 0)) *
+      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction))
+        (twoSitePhaseState z)) = _
+  rw [Fintype.sum_bool]
+  simp [twoSiteGeometry, two_site_phase_area_false,
+    two_site_phase_area_true, nativeBondCurrent, c19Bond, LeanDirac.inner,
+    basis, chi0, c19Weight, Fin.sum_univ_succ]
+  ring
+
+theorem two_site_phase_moment_inward_of_positive_imag (z : ℂ)
+    (hz : 0 < z.im) :
+    directedCurrentMoment twoSiteGeometry (twoSitePhaseState z)
+      twoSiteCoordinate < 0 := by
+  rw [two_site_phase_moment_formula]
+  nlinarith
+
+
 end LeanNewton
 end

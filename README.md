@@ -281,3 +281,14 @@ v40.5 update returns exactly to the phase-twisted state, so the inward moment
 persists for that first centered interval with a compatible previous layer.
 This is a turning-point history, not a multi-step stability theorem: the next
 interval still requires a persistence or mode-dispersion proof.
+
+The candidate is now generalized to `twoSitePhaseState z`. Lean proves the
+exact family law
+
+    directedCurrentMoment = -(96/361) * Im(z).
+
+Thus every member with positive relative phase (`Im(z) > 0`) has the inward
+sign, not only the quarter-turn `z = I`. This is the correct mode criterion
+for a rotating background. It remains conditional until the full v40.5 update
+is shown to keep the evolving state inside this phase family with positive
+relative imaginary part.
