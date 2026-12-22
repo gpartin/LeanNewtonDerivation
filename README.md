@@ -395,3 +395,8 @@ independent clock slope, then its short-baseline limit is attractive and
 inverse-square. The missing result is therefore isolated precisely: derive
 that response equality, including a preparation-independent positive
 coefficient, from the freely evolving v40.5 packet rather than assuming it.
+The lower-level theorem `center_acceleration_of_native_current_response`
+expresses the exact missing action-level premise: a specified change in the
+directed bond-current moment yields the center acceleration response. The
+remaining work is to derive that premise for a localized free packet; the
+existing collective flux theorem is not silently treated as center motion.

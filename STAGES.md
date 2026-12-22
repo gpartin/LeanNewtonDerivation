@@ -1872,3 +1872,10 @@ strictly inward sign at every positive short-baseline offset.  This closes the
 algebraic comparison only; the required v40.5 packet-response equality and
 universality of `K` remain physical obligations, not assumptions hidden in the
 action.
+
+`center_acceleration_of_native_current_response` makes that remaining
+obligation native: an explicit equation for the change in the directed
+bond-current moment implies the center acceleration response at the same
+baseline. No theorem currently derives this response equation for a localized,
+freely evolving packet; the collective-current results do not identify their
+flux observable with this center moment.

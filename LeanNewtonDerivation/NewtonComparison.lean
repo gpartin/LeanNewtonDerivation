@@ -7,6 +7,8 @@ namespace LeanNewton
 
 open Filter Topology
 
+variable {Site : Type} [Fintype Site]
+
 /-!
 # Conditional Newton comparison
 
@@ -58,6 +60,28 @@ theorem center_acceleration_inverse_square_of_clock_response
   · intro b hb
     rw [hresponse b]
     exact h.2 b hb
+
+theorem center_acceleration_of_native_current_response
+    (dt total K r b : ℝ) (coordinate : Site → ℝ)
+    (chargePrev chargeCurrent chargeNext : Site → ℝ)
+    (currentPrev currentNext : Site → Site → ℝ)
+    (hdt : dt ≠ 0) (htotal : total ≠ 0)
+    (hbalancePrev : localCurrentBalance chargePrev chargeCurrent currentPrev)
+    (hbalanceNext : localCurrentBalance chargeCurrent chargeNext currentNext)
+    (hantiPrev : ∀ i j, currentPrev i j = -currentPrev j i)
+    (hantiNext : ∀ i j, currentNext i j = -currentNext j i)
+    (hresponse :
+      bondCurrentMoment coordinate currentNext
+        - bondCurrentMoment coordinate currentPrev =
+        2 * total * dt ^ 2 * responseAccelerationAt K r b) :
+    centeredCenterAcceleration dt coordinate chargePrev chargeCurrent chargeNext total =
+      responseAccelerationAt K r b := by
+  rw [center_of_charge_acceleration_eq_current_variation dt total coordinate
+    chargePrev chargeCurrent chargeNext currentPrev currentNext hdt htotal
+    hbalancePrev hbalanceNext hantiPrev hantiNext]
+  unfold centeredCurrentMomentVariation
+  rw [hresponse]
+  field_simp [hdt, htotal]
 
 end LeanNewton
 end
