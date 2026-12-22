@@ -362,4 +362,10 @@ theorem. A third exact update is now certified by
 `two_site_scalar_explicit_zero_velocity_three_step_positive` and
 `two_site_scalar_explicit_zero_velocity_three_step_inward`; the general
 finite-horizon margin and preparation-independent Newtonian response remain
-open.
+open. The new theorem `centered_scalar_norm_bounds` derives the finite-horizon
+coefficient norm and displacement bounds required by that margin certificate
+from the exact centered recurrence, initial bounds, and a supplied action
+acceleration bound. It is an analytic induction, not a simulation. The full
+v40.5 force bound that would supply that acceleration bound remains open, so
+this theorem advances the quantitative bridge without closing Newtonian
+attraction.

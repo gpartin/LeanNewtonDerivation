@@ -84,6 +84,7 @@ run_cmd do
 #print axioms LeanNewton.two_site_scalar_moment_inward_of_positive_imag
 #print axioms LeanNewton.two_site_scalar_acceleration_support
 #print axioms LeanNewton.two_site_scalar_update_coefficient_recurrence
+#print axioms LeanNewton.centered_scalar_norm_bounds
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin

@@ -287,6 +287,77 @@ theorem two_site_scalar_update_coefficient_recurrence
   repeat' constructor
   all_goals simp [basis]
 
+/-!
+The recurrence itself converts a bound on the native acceleration into finite-
+horizon bounds on both the coefficient displacement and coefficient norm.  This
+is the missing quantitative link needed before the overlap-margin certificate
+can be instantiated: the action still has to supply the acceleration bound
+`A`, while this theorem supplies the propagation of that bound through the
+centered update.
+-/
+
+set_option maxHeartbeats 1000000 in
+theorem centered_scalar_norm_bounds
+    (h : ℝ) (x acc : ℕ → ℂ) (A X D : ℝ)
+    (hh : 0 ≤ h) (hA : 0 ≤ A)
+    (hrec : ∀ n, x (n + 2) =
+      2 * x (n + 1) - x n + (h : ℂ)^2 * acc n)
+    (hacc : ∀ n, ‖acc n‖ ≤ A)
+    (hx0 : ‖x 0‖ ≤ X)
+    (hdelta0 : ‖x 1 - x 0‖ ≤ D) :
+    ∀ n, ‖x (n + 1) - x n‖ ≤ D + (n : ℝ) * h^2 * A ∧
+      ‖x n‖ ≤ X + (n : ℝ) * (D + (n : ℝ) * h^2 * A) := by
+  have hpow : 0 ≤ h ^ 2 := sq_nonneg h
+  have hcomplex : ∀ n, ‖(h : ℂ)^2 * acc n‖ ≤ h^2 * A := by
+    intro n
+    calc
+      ‖(h : ℂ)^2 * acc n‖ = ‖(h : ℂ)^2‖ * ‖acc n‖ := norm_mul _ _
+      _ = h^2 * ‖acc n‖ := by
+        have hhNorm : ‖(h : ℂ)‖ = h := RCLike.norm_of_nonneg hh
+        rw [norm_pow, hhNorm]
+      _ ≤ h^2 * A := mul_le_mul_of_nonneg_left (hacc n) hpow
+  intro n
+  induction n with
+  | zero =>
+      constructor
+      · simpa using hdelta0
+      · simpa using hx0
+  | succ n ih =>
+      have hdelta :
+          ‖x (n + 2) - x (n + 1)‖ ≤ D + (n + 1 : ℝ) * h^2 * A := by
+        have heq : x (n + 2) - x (n + 1) =
+            (x (n + 1) - x n) + (h : ℂ)^2 * acc n := by
+          rw [hrec n]
+          ring
+        rw [heq]
+        calc
+          ‖(x (n + 1) - x n) + (h : ℂ)^2 * acc n‖ ≤
+              ‖x (n + 1) - x n‖ + ‖(h : ℂ)^2 * acc n‖ := norm_add_le _ _
+          _ ≤ (D + (n : ℝ) * h^2 * A) + h^2 * A :=
+            add_le_add ih.1 (hcomplex n)
+          _ ≤ D + (n + 1 : ℝ) * h^2 * A := by
+            ring_nf
+            linarith
+      constructor
+      · simpa [Nat.add_assoc] using hdelta
+      · have hstate :
+            ‖x n‖ ≤ X + (n : ℝ) * (D + (n : ℝ) * h^2 * A) := ih.2
+        have heq : x (n + 1) = x n + (x (n + 1) - x n) := by ring
+        rw [heq]
+        calc
+          ‖x n + (x (n + 1) - x n)‖ ≤
+              ‖x n‖ + ‖x (n + 1) - x n‖ := norm_add_le _ _
+          _ ≤ X + (n : ℝ) * (D + (n : ℝ) * h^2 * A) +
+              (D + (n : ℝ) * h^2 * A) :=
+            add_le_add hstate ih.1
+          _ ≤ X + (n + 1 : ℝ) * (D + (n + 1 : ℝ) * h^2 * A) := by
+            have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+            have hq : 0 ≤ h^2 * A := mul_nonneg hpow hA
+            nlinarith [hn, hq]
+          _ = X + ((n + 1 : ℕ) : ℝ) *
+              (D + ((n + 1 : ℕ) : ℝ) * h^2 * A) := by
+            norm_num [Nat.cast_add, Nat.cast_one]
+
 theorem two_site_scalar_positive_overlap_not_unconditional :
     ¬ (∀ (h : ℝ) (a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ : ℂ),
       0 < (star (c₁ * a₁) * (d₁ * b₁)).im →

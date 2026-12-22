@@ -55,6 +55,30 @@ gate for arbitrary residuals. It does not yet identify that residual with the
 full `Electron.Wave.balanceTerm`; that remains the first open bridge. If a selected electron
 packet does not satisfy the positivity premise, change the prepared
 background and re-prove the contract; do not modify the v40.5 action.
+
+### New recurrence-to-margin bridge
+
+`centered_scalar_norm_bounds` is now proved in `BackgroundCriterion.lean`. It is
+an analytic, finite-horizon theorem for the exact centered recurrence, not a
+simulation and not an externally imposed motion rule. Given an action-derived
+acceleration bound `A`, initial coefficient bound `X`, initial displacement
+bound `D`, and a nonnegative step `h`, it proves for every natural step `n`
+
+    ||x(n+1) - x(n)|| <= D + n h^2 A
+    ||x(n)|| <= X + n (D + n h^2 A).
+
+The proof is by induction on the native recurrence and uses only the complex
+triangle inequality and the stated acceleration bound. Consequently, the
+coefficient norm `M` and per-step displacement `eps` required by
+`two_site_scalar_positive_overlap_of_uniform_margin` can now be instantiated
+from `A`, `X`, `D`, `h`, and a chosen finite horizon. This closes the
+recurrence-propagation part of the margin certificate.
+
+It does **not** derive `A` from the full v40.5 action. Bounding the complete
+area-force and reciprocal chi response for an admissible electron packet is
+still the next open native-action obligation. Until that bound is supplied,
+the overlap theorem remains a conditional finite-horizon certificate and no
+Newtonian attraction or persistence claim is closed.
 * LeanDarkMatterDerivation `7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce`.
   Dent.Inference.zero_tail prevents borrowing the far coefficient from a
   finite-time local launch. Different initial data. No import.
