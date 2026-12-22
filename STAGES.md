@@ -99,6 +99,26 @@ simulation. It advances the recurrence-to-margin bridge by providing the
 candidate `A` once a temporal coefficient bound `M` is supplied. It does not
 prove that `M` remains bounded along every future update, nor does it establish
 localized electron motion, sustained attraction, or Newtonian universality.
+
+### Finite-horizon temporal invariant
+
+`TemporalBound.lean` closes the non-circular finite-horizon version of that
+obligation. `two_site_scalar_temporal_norm_bound` assumes the exact four
+centered recurrences, initial norm and displacement bounds, and the scalar
+budget
+
+    X + n (D + n h^2 A) <= M
+
+for every `n` through the requested horizon. It then proves by induction that
+all four evolving coefficients obey that same budget. At each induction step,
+the force is bounded by `two_site_scalar_action_acceleration_bound` using the
+current coefficient bounds; no force is inserted separately and no trajectory
+is replayed.
+
+This proves the invariant conditional on an explicit, checkable scalar budget
+inequality. It does not assert that an arbitrary initial state satisfies that
+inequality, and it does not yet compare the resulting material current to the
+inverse-square clock gradient.
 * LeanDarkMatterDerivation `7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce`.
   Dent.Inference.zero_tail prevents borrowing the far coefficient from a
   finite-time local launch. Different initial data. No import.

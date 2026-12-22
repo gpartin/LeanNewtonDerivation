@@ -19,7 +19,7 @@ run_cmd do
     "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent",
     "LeanNewtonDerivation.Continuity", "LeanNewtonDerivation.CenteredBalance"]
     ++ ["LeanNewtonDerivation.BackgroundCriterion",
-      "LeanNewtonDerivation.ActionBound"]
+      "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -87,6 +87,7 @@ run_cmd do
 #print axioms LeanNewton.two_site_scalar_update_coefficient_recurrence
 #print axioms LeanNewton.centered_scalar_norm_bounds
 #print axioms LeanNewton.two_site_scalar_action_acceleration_bound
+#print axioms LeanNewton.two_site_scalar_temporal_norm_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin

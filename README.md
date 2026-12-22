@@ -372,3 +372,8 @@ instantaneous norm bound under coefficient hypotheses `||a||,||b||,||c||,||d||
 <= M`. This supplies the candidate acceleration bound for the finite-horizon
 recurrence, but does not prove that `M` remains bounded in time and therefore
 does not by itself close sustained Newtonian attraction or universality.
+`TemporalBound.lean` now supplies the corresponding finite-horizon induction:
+`two_site_scalar_temporal_norm_bound` proves that all four coupled coefficient
+histories remain inside `X + n*(D+n*h^2*A)` whenever that explicit budget is
+below `M` through the horizon. The result is conditional on that scalar
+inequality and still does not establish the inverse-square material response.

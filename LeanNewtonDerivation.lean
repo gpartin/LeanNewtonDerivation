@@ -9,3 +9,4 @@ import LeanNewtonDerivation.Continuity
 import LeanNewtonDerivation.CenteredBalance
 import LeanNewtonDerivation.BackgroundCriterion
 import LeanNewtonDerivation.ActionBound
+import LeanNewtonDerivation.TemporalBound
