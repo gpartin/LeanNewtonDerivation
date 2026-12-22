@@ -353,4 +353,8 @@ current moment. The same exact release now has a second-step certificate via
 `two_site_scalar_explicit_zero_velocity_two_step_positive` and
 `two_site_scalar_explicit_zero_velocity_two_step_inward`. These are finite
 two-step results; they are not a sustained or universal Newtonian-motion
-theorem.
+theorem. A third exact update is now certified by
+`two_site_scalar_explicit_zero_velocity_three_step_positive` and
+`two_site_scalar_explicit_zero_velocity_three_step_inward`; the general
+finite-horizon margin and preparation-independent Newtonian response remain
+open.

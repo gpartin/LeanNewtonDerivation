@@ -1771,4 +1771,6 @@ must be shown to survive free coupled evolution.
    checks through `two_site_scalar_explicit_zero_velocity_two_step_positive` and
    `two_site_scalar_explicit_zero_velocity_two_step_inward`; a general
    finite-horizon margin or preparation-independent attraction theorem remains
-   open.
+   open. The third exact update also passes through
+   `two_site_scalar_explicit_zero_velocity_three_step_positive` and
+   `two_site_scalar_explicit_zero_velocity_three_step_inward`.
