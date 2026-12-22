@@ -400,3 +400,11 @@ expresses the exact missing action-level premise: a specified change in the
 directed bond-current moment yields the center acceleration response. The
 remaining work is to derive that premise for a localized free packet; the
 existing collective flux theorem is not silently treated as center motion.
+
+`NewtonObstruction.lean` is the corresponding red-team boundary. It proves
+that the current-balance and reverse-bond assumptions alone admit a zero
+current history with zero center acceleration, even when the independent
+clock-response formula is strictly attractive. Thus those kinematic identities
+cannot prove Newton by themselves. A genuine closure must add and derive the
+packet-specific current-moment response from the v40.5 update; the theorem is
+not a replacement for that derivation.

@@ -19,6 +19,7 @@ run_cmd do
     "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent",
     "LeanNewtonDerivation.Continuity", "LeanNewtonDerivation.CenterAcceleration",
     "LeanNewtonDerivation.NewtonComparison",
+    "LeanNewtonDerivation.NewtonObstruction",
     "LeanNewtonDerivation.CenteredBalance"]
     ++ ["LeanNewtonDerivation.BackgroundCriterion",
       "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound"]
@@ -95,6 +96,8 @@ run_cmd do
 #print axioms LeanNewton.positive_response_inverse_square
 #print axioms LeanNewton.center_acceleration_inverse_square_of_clock_response
 #print axioms LeanNewton.center_acceleration_of_native_current_response
+#print axioms LeanNewton.centered_center_acceleration_zero_of_zero_current
+#print axioms LeanNewton.kinematic_hypotheses_do_not_force_newton_response
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin

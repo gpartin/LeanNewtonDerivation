@@ -1879,3 +1879,18 @@ bond-current moment implies the center acceleration response at the same
 baseline. No theorem currently derives this response equation for a localized,
 freely evolving packet; the collective-current results do not identify their
 flux observable with this center moment.
+
+### Red-team result — PROVED
+
+`NewtonObstruction.lean` closes the logical audit of the current bridge. The
+theorem `centered_center_acceleration_zero_of_zero_current` proves that exact
+charge balance and antisymmetric bond currents allow zero center acceleration
+when the two current layers vanish. The theorem
+`kinematic_hypotheses_do_not_force_newton_response` packages this as a concrete
+counterexample to the implication from those kinematic hypotheses to the
+strictly attractive clock response. Therefore the full Newton theorem is not
+proved: the only missing implication is the action-derived, packet-specific
+current-moment response (including its sign, inverse-square limit, and
+preparation independence). This does not disprove that a particular v40.5
+electron branch can attract; it proves that such a branch must be constructed
+and analyzed rather than inferred from conservation alone.
