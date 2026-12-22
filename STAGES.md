@@ -1861,3 +1861,14 @@ an exact native readout identity, not a Newton force law.  The remaining
 Newton step is to derive a localized v40.5 packet whose current variation has
 the independently established inverse-square clock-gradient coefficient,
 with a preparation-independent positive response and controlled errors.
+
+### Conditional inverse-square comparison — PROVED
+
+`NewtonComparison.lean` proves the exact implication from a native response
+coefficient to the already-independent clock gradient.  For any `K > 0`, if a
+measured center acceleration equals `K` times the clock slope at every
+baseline separation, then it has an attractive inverse-square limit and a
+strictly inward sign at every positive short-baseline offset.  This closes the
+algebraic comparison only; the required v40.5 packet-response equality and
+universality of `K` remain physical obligations, not assumptions hidden in the
+action.

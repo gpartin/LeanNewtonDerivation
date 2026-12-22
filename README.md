@@ -388,3 +388,10 @@ conservation equalities. This is a native measurement identity, not a force
 law; Newtonian closure still requires deriving the packet response and showing
 that it matches the independent inverse-square clock gradient with a universal
 positive coefficient.
+
+`NewtonComparison.lean` now proves the final conditional comparison: if the
+native measured center acceleration is a positive constant multiple of the
+independent clock slope, then its short-baseline limit is attractive and
+inverse-square. The missing result is therefore isolated precisely: derive
+that response equality, including a preparation-independent positive
+coefficient, from the freely evolving v40.5 packet rather than assuming it.
