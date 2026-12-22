@@ -17,7 +17,8 @@ run_cmd do
     "LeanNewtonDerivation.Gradient", "LeanNewtonDerivation.Adjacent",
     "LeanNewtonDerivation.ObserverBridge", "LeanNewtonDerivation.OccupiedBackground",
     "LeanNewtonDerivation.OccupiedBalance", "LeanNewtonDerivation.MaterialCurrent",
-    "LeanNewtonDerivation.Continuity", "LeanNewtonDerivation.CenteredBalance"]
+    "LeanNewtonDerivation.Continuity", "LeanNewtonDerivation.CenterAcceleration",
+    "LeanNewtonDerivation.CenteredBalance"]
     ++ ["LeanNewtonDerivation.BackgroundCriterion",
       "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound"]
   let env ← getEnv
@@ -88,6 +89,8 @@ run_cmd do
 #print axioms LeanNewton.centered_scalar_norm_bounds
 #print axioms LeanNewton.two_site_scalar_action_acceleration_bound
 #print axioms LeanNewton.two_site_scalar_temporal_norm_bound
+#print axioms LeanNewton.center_of_charge_acceleration_eq_current_variation
+#print axioms LeanNewton.center_of_charge_acceleration_eq_current_variation_of_conserved_charge
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin

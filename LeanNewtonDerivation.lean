@@ -6,6 +6,7 @@ import LeanNewtonDerivation.OccupiedBackground
 import LeanNewtonDerivation.OccupiedBalance
 import LeanNewtonDerivation.MaterialCurrent
 import LeanNewtonDerivation.Continuity
+import LeanNewtonDerivation.CenterAcceleration
 import LeanNewtonDerivation.CenteredBalance
 import LeanNewtonDerivation.BackgroundCriterion
 import LeanNewtonDerivation.ActionBound

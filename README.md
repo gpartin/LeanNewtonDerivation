@@ -377,3 +377,14 @@ does not by itself close sustained Newtonian attraction or universality.
 histories remain inside `X + n*(D+n*h^2*A)` whenever that explicit budget is
 below `M` through the horizon. The result is conditional on that scalar
 inequality and still does not establish the inverse-square material response.
+
+`CenterAcceleration.lean` now proves the exact finite-lattice center-of-charge
+bridge. Given local current balance, antisymmetric bond current, nonzero common
+excess charge, and two adjacent centered steps,
+`center_of_charge_acceleration_eq_current_variation` identifies the center's
+second difference with the change in bond-current moment divided by
+`2*Q*dt^2`. Its companion theorem also exposes the adjacent total-charge
+conservation equalities. This is a native measurement identity, not a force
+law; Newtonian closure still requires deriving the packet response and showing
+that it matches the independent inverse-square clock gradient with a universal
+positive coefficient.

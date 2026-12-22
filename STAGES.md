@@ -1843,3 +1843,21 @@ must be shown to survive free coupled evolution.
    displacements, and the explicit budget
    `N * 4 * M^3 * eps < initial overlap`; establishing those bounds for a
    physically generated release remains the open dynamical step.
+
+### Exact center-of-charge acceleration bridge — PROVED
+
+`CenterAcceleration.lean` now composes the existing local current-balance and
+antisymmetry theorems at two consecutive centered steps.  For any finite
+domain, nonzero common excess charge, and nonzero timestep, it proves that the
+center-of-charge second difference equals the change in the directed bond
+current moment divided by `2 * Q * dt^2`:
+
+`center_of_charge_acceleration_eq_current_variation`
+
+The companion theorem
+`center_of_charge_acceleration_eq_current_variation_of_conserved_charge`
+also returns the two adjacent total-charge conservation equalities.  This is
+an exact native readout identity, not a Newton force law.  The remaining
+Newton step is to derive a localized v40.5 packet whose current variation has
+the independently established inverse-square clock-gradient coefficient,
+with a preparation-independent positive response and controlled errors.
