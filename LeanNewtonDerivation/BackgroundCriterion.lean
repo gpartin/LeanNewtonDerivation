@@ -403,6 +403,54 @@ theorem two_site_scalar_positive_overlap_on_finite_history
       have hlower := (abs_lt.mp (hstep n hlt)).1
       linarith
 
+/-!
+This is one concrete action-derived release certificate.  The current and
+previous scalar layers are both `(a,b,c,d) = (1,I,1,1)`, so the release starts
+with zero centered velocity but nonzero v40.5 acceleration.  At the explicit
+step `h = 1/100`, the exact recurrence remains inside the positive-overlap
+margin.  It is a one-step result, not an infinite-time stability claim.
+-/
+
+set_option maxHeartbeats 1000000 in
+theorem two_site_scalar_explicit_zero_velocity_step_positive :
+    0 < twoSiteScalarNextOverlap (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1 := by
+  have hphase : 0 < twoSiteScalarOverlap 1 Complex.I 1 1 := by
+    norm_num [twoSiteScalarOverlap, twoSiteScalarOverlapComplex]
+  have hchange :
+      |twoSiteScalarNextOverlap (1/100 : ℝ)
+          1 Complex.I 1 1 1 Complex.I 1 1 -
+        twoSiteScalarOverlap 1 Complex.I 1 1| <
+        twoSiteScalarOverlap 1 Complex.I 1 1 := by
+    norm_num [twoSiteScalarNextOverlap, twoSiteScalarOverlap,
+      twoSiteScalarOverlapComplex, twoSiteScalarNextA, twoSiteScalarNextB,
+      twoSiteScalarNextC, twoSiteScalarNextD, LeanGauge.acceleration,
+      LeanGauge.force, LeanGauge.probe, substratePotentialFirstVariation,
+      substrateSitePotentialFirstVariation, substrateRadialWellFirstVariation,
+      exteriorAreaBondFirstVariation, substrateChiSpringBondFirstVariation,
+      bondAreaDifference, bondAreaFirstVariation, wedgeFirstVariation,
+      wedgeSecondVariation, chiBondDifference, chiBondFirstVariation,
+      c3RealPair, c3Zero, twoSiteScalarState, twoSiteGeometry, c19Bond,
+      c19Weight, stateLine, c3Line, c3Add, c3ScaleReal, difference, wedge,
+      basis, density, chi0, Fintype.sum_bool, Fintype.sum_prod_type,
+      Fin.sum_univ_succ, Complex.normSq, Complex.mul_re, Complex.mul_im]
+  exact two_site_scalar_positive_overlap_of_margin _ _ hphase hchange
+
+theorem two_site_scalar_explicit_zero_velocity_step_inward :
+    directedCurrentMoment twoSiteGeometry
+      (twoSiteScalarState
+        (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+        (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+        (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+        (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1))
+      twoSiteCoordinate < 0 := by
+  rw [two_site_scalar_moment_formula]
+  change -(96 : ℝ) / 361 *
+      twoSiteScalarNextOverlap (1/100 : ℝ)
+        1 Complex.I 1 1 1 Complex.I 1 1 < 0
+  have h := two_site_scalar_explicit_zero_velocity_step_positive
+  nlinarith
+
 theorem two_site_phase_area_false (z : ℂ) :
     areaField (twoSitePhaseState z) false = basis 0 := by
   funext component

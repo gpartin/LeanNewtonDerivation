@@ -345,4 +345,9 @@ test can be checked against the actual recurrence rather than a guessed force.
 `two_site_scalar_positive_overlap_on_finite_history` lifts the same certificate
 by induction across any finite history. These results are conditional bounds;
 they do not yet prove that a v40.5 release supplies the required margin at every
-step.
+step. One concrete zero-velocity release is now certified at `h = 1/100`:
+`two_site_scalar_explicit_zero_velocity_step_positive` proves the exact
+action-derived next overlap remains positive, and
+`two_site_scalar_explicit_zero_velocity_step_inward` converts it to a negative
+current moment. This is a one-step result; it is not a sustained or universal
+Newtonian-motion theorem.

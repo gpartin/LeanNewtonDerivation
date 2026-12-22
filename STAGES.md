@@ -1761,5 +1761,9 @@ must be shown to survive free coupled evolution.
    coefficient displacements and endpoint norms, and
    `two_site_scalar_positive_overlap_on_finite_history` proves the corresponding
    finite-horizon induction. What remains is to derive that margin bound from a
-   physically generated v40.5 release (or prove a genuine invariant mode); the
-   conditional certificate alone does not close sustained Newtonian attraction.
+   physically generated v40.5 release (or prove a genuine invariant mode). One
+   explicit zero-velocity release at `h = 1/100` now passes the exact margin
+   check and has an inward current for one step via
+   `two_site_scalar_explicit_zero_velocity_step_positive` and
+   `two_site_scalar_explicit_zero_velocity_step_inward`. The conditional
+   certificate alone still does not close sustained Newtonian attraction.
