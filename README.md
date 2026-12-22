@@ -317,12 +317,10 @@ The corresponding four-complex-coordinate parameterization is explicit as
 
 Thus the inward-sign condition for the enlarged mode is
 `Im(conj(c*a) * d*b) > 0`. This is an action readout identity, not yet a
-closure theorem: the next proof must show that the centered v40.5 update maps
-a chosen four-coordinate mode to another state of the same form and then solve
-its coefficient recurrence. A separate action-level support theorem,
+closure theorem: A separate action-level support theorem,
 `two_site_scalar_acceleration_support`, is now proved: the acceleration has no
 Psi components 0/2 and no chi components 1/2 for every choice of `a b c d`.
-Thus the four-coordinate ansatz has no vector-component leakage under the
-full v40.5 force. This is the first half of closure, not a claim that the four
-scalar coefficients themselves obey a closed recurrence; that coefficient
-calculation remains open.
+Thus the four-coordinate ansatz has no vector-component leakage under the full
+v40.5 force. This is the first half of closure, not a claim that the centered
+update has yet been packaged as a four-coefficient recurrence: that recurrence
+and the sustained inward-current sign remain open.
