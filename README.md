@@ -365,7 +365,10 @@ finite-horizon margin and preparation-independent Newtonian response remain
 open. The new theorem `centered_scalar_norm_bounds` derives the finite-horizon
 coefficient norm and displacement bounds required by that margin certificate
 from the exact centered recurrence, initial bounds, and a supplied action
-acceleration bound. It is an analytic induction, not a simulation. The full
-v40.5 force bound that would supply that acceleration bound remains open, so
-this theorem advances the quantitative bridge without closing Newtonian
-attraction.
+acceleration bound. It is an analytic induction, not a simulation. The new
+`ActionBound.lean` module proves the exact four-coordinate v40.5 scalar force
+formulas and `two_site_scalar_action_acceleration_bound`, an explicit
+instantaneous norm bound under coefficient hypotheses `||a||,||b||,||c||,||d||
+<= M`. This supplies the candidate acceleration bound for the finite-horizon
+recurrence, but does not prove that `M` remains bounded in time and therefore
+does not by itself close sustained Newtonian attraction or universality.

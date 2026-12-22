@@ -74,11 +74,31 @@ coefficient norm `M` and per-step displacement `eps` required by
 from `A`, `X`, `D`, `h`, and a chosen finite horizon. This closes the
 recurrence-propagation part of the margin certificate.
 
-It does **not** derive `A` from the full v40.5 action. Bounding the complete
-area-force and reciprocal chi response for an admissible electron packet is
-still the next open native-action obligation. Until that bound is supplied,
-the overlap theorem remains a conditional finite-horizon certificate and no
+The local instantaneous action-bound obligation is now supplied by
+`ActionBound.lean` below. The remaining open issue is temporal: proving that a
+chosen evolving packet keeps its four coefficient norms below a finite `M` for
+the required horizon. Until that temporal invariant and the material response
+comparison are supplied, the overlap theorem remains conditional and no
 Newtonian attraction or persistence claim is closed.
+
+### Action-derived instantaneous force bound
+
+`ActionBound.lean` now supplies the previously missing local algebraic piece for
+the two-site scalar channel. `two_site_scalar_accA_formula` through
+`two_site_scalar_accD_formula` expand all four surviving coordinates of the
+full v40.5 action, including the local density term, exterior-area bond term,
+flat sixth-power chi well, and direct C19 chi spring. The theorem
+`two_site_scalar_action_acceleration_bound` proves finite norm bounds for all
+four accelerations whenever the current coefficients satisfy
+`||a||, ||b||, ||c||, ||d|| <= M`, with explicit functions
+`twoSiteScalarPsiAccelerationBound M` and
+`twoSiteScalarChiAccelerationBound M`.
+
+This is an action-derived instantaneous bound, not a fitted force and not a
+simulation. It advances the recurrence-to-margin bridge by providing the
+candidate `A` once a temporal coefficient bound `M` is supplied. It does not
+prove that `M` remains bounded along every future update, nor does it establish
+localized electron motion, sustained attraction, or Newtonian universality.
 * LeanDarkMatterDerivation `7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce`.
   Dent.Inference.zero_tail prevents borrowing the far coefficient from a
   finite-time local launch. Different initial data. No import.
