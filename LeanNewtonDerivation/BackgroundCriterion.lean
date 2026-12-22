@@ -160,6 +160,79 @@ def twoSitePhaseState (z : ℂ) : State Bool where
   chi := fun _ => basis 0
   psi := fun site => if site then z • basis 1 else basis 1
 
+/-!
+The smallest enlargement that can represent the observed action response has
+four complex scalar coordinates: one Ψ coefficient and one χ coefficient at
+each site, with the fixed transverse directions retained only as a symmetry
+ansatz.  This is a mode parameterization, not yet a claim that the ansatz is
+closed under the update.
+-/
+
+def twoSiteScalarState (a b c d : ℂ) : State Bool where
+  chi := fun site => if site then d • basis 0 else c • basis 0
+  psi := fun site => if site then b • basis 1 else a • basis 1
+
+theorem two_site_scalar_area_false (a b c d : ℂ) :
+    areaField (twoSiteScalarState a b c d) false = (c * a) • basis 0 := by
+  funext component
+  fin_cases component <;>
+    simp [areaField, twoSiteScalarState, wedge, basis, smul_eq_mul]
+
+theorem two_site_scalar_area_true (a b c d : ℂ) :
+    areaField (twoSiteScalarState a b c d) true = (d * b) • basis 0 := by
+  funext component
+  fin_cases component <;>
+    simp [areaField, twoSiteScalarState, wedge, basis, smul_eq_mul]
+
+theorem two_site_scalar_moment_formula (a b c d : ℂ) :
+    directedCurrentMoment twoSiteGeometry (twoSiteScalarState a b c d)
+      twoSiteCoordinate =
+      -(96 : ℝ) / 361 * (star (c * a) * (d * b)).im := by
+  unfold directedCurrentMoment
+  change (∑ site : Bool, ∑ direction : C19Neighbor,
+    ((if !site then 1 else 0) - (if site then 1 else 0)) *
+      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction))
+        (twoSiteScalarState a b c d)) = _
+  rw [Fintype.sum_bool]
+  simp [twoSiteGeometry, two_site_scalar_area_false,
+    two_site_scalar_area_true, nativeBondCurrent, c19Bond, LeanDirac.inner,
+    basis, chi0, c19Weight, Fin.sum_univ_succ]
+  ring
+
+theorem two_site_scalar_moment_inward_of_positive_imag
+    (a b c d : ℂ) (hphase : 0 < (star (c * a) * (d * b)).im) :
+    directedCurrentMoment twoSiteGeometry (twoSiteScalarState a b c d)
+      twoSiteCoordinate < 0 := by
+  rw [two_site_scalar_moment_formula]
+  nlinarith
+
+set_option maxHeartbeats 6000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unusedSimpArgs false in
+theorem two_site_scalar_acceleration_support (a b c d : ℂ) :
+    ∀ site : Bool,
+      (LeanGauge.acceleration (twoSiteScalarState a b c d)
+        (c19Bond twoSiteGeometry)).psi site 0 = 0 ∧
+      (LeanGauge.acceleration (twoSiteScalarState a b c d)
+        (c19Bond twoSiteGeometry)).psi site 2 = 0 ∧
+      (LeanGauge.acceleration (twoSiteScalarState a b c d)
+        (c19Bond twoSiteGeometry)).chi site 1 = 0 ∧
+      (LeanGauge.acceleration (twoSiteScalarState a b c d)
+        (c19Bond twoSiteGeometry)).chi site 2 = 0 := by
+  intro site
+  cases site <;>
+    simp (config := { maxSteps := 1000000 })
+      [LeanGauge.acceleration, LeanGauge.force, LeanGauge.probe,
+       substratePotentialFirstVariation, substrateSitePotentialFirstVariation,
+       substrateRadialWellFirstVariation, exteriorAreaBondFirstVariation,
+       substrateChiSpringBondFirstVariation, bondAreaDifference,
+       bondAreaFirstVariation, wedgeFirstVariation, wedgeSecondVariation,
+       chiBondDifference, chiBondFirstVariation, c3RealPair, c3Zero,
+       twoSiteScalarState, twoSiteGeometry, c19Bond, c19Weight, stateLine,
+       c3Line, c3Add, c3ScaleReal, difference, wedge, basis, density, chi0,
+       Fintype.sum_bool, Fintype.sum_prod_type, Fin.sum_univ_succ,
+       Complex.normSq] <;> apply Complex.ext <;> norm_num
+
 theorem two_site_phase_area_false (z : ℂ) :
     areaField (twoSitePhaseState z) false = basis 0 := by
   funext component

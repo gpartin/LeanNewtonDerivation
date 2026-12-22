@@ -78,5 +78,10 @@ run_cmd do
 #print axioms LeanNewton.two_site_turning_current_moment_persists
 #print axioms LeanNewton.two_site_phase_moment_formula
 #print axioms LeanNewton.two_site_phase_moment_inward_of_positive_imag
+#print axioms LeanNewton.two_site_scalar_area_false
+#print axioms LeanNewton.two_site_scalar_area_true
+#print axioms LeanNewton.two_site_scalar_moment_formula
+#print axioms LeanNewton.two_site_scalar_moment_inward_of_positive_imag
+#print axioms LeanNewton.two_site_scalar_acceleration_support
 #print axioms LeanNewton.two_site_phase_family_not_closed_one_step
 #print axioms LeanNewton.two_site_phase_twist_chi_imaginary_response_differs
