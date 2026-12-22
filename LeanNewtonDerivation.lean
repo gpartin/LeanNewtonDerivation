@@ -9,6 +9,7 @@ import LeanNewtonDerivation.Continuity
 import LeanNewtonDerivation.CenterAcceleration
 import LeanNewtonDerivation.NewtonComparison
 import LeanNewtonDerivation.NewtonObstruction
+import LeanNewtonDerivation.NativeResponseWitness
 import LeanNewtonDerivation.CenteredBalance
 import LeanNewtonDerivation.BackgroundCriterion
 import LeanNewtonDerivation.ActionBound

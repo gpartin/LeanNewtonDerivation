@@ -408,3 +408,10 @@ clock-response formula is strictly attractive. Thus those kinematic identities
 cannot prove Newton by themselves. A genuine closure must add and derive the
 packet-specific current-moment response from the v40.5 update; the theorem is
 not a replacement for that derivation.
+
+`NativeResponseWitness.lean` adds the finite constructive result that can be
+proved without that missing identification: the inverse-prepared v40.5
+centered update has a committed state with strictly inward native area-current
+moment and nonzero native acceleration. This is an action-level existence
+witness, not a center-of-charge theorem, an inverse-square limit, or a
+preparation-independent free-fall result.

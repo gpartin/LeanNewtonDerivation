@@ -1894,3 +1894,13 @@ current-moment response (including its sign, inverse-square limit, and
 preparation independence). This does not disprove that a particular v40.5
 electron branch can attract; it proves that such a branch must be constructed
 and analyzed rather than inferred from conservation alone.
+
+### Finite native response witness — PROVED
+
+`NativeResponseWitness.lean` proves
+`two_site_action_update_inward_current_witness`: an inverse-prepared pair of
+committed layers under the complete v40.5 centered update reaches the phase-
+twisted state with a strictly inward native area-current moment and a nonzero
+native acceleration. The witness is finite and action-derived, but it does not
+identify that current with the center-of-charge current variation or establish
+an inverse-square coefficient. Those are still required for Newton closure.
