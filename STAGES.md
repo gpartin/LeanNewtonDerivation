@@ -1766,4 +1766,9 @@ must be shown to survive free coupled evolution.
    check and has an inward current for one step via
    `two_site_scalar_explicit_zero_velocity_step_positive` and
    `two_site_scalar_explicit_zero_velocity_step_inward`. The conditional
-   certificate alone still does not close sustained Newtonian attraction.
+   certificate alone still does not close sustained Newtonian attraction. The
+   same release also passes the exact second-step positivity and inward-current
+   checks through `two_site_scalar_explicit_zero_velocity_two_step_positive` and
+   `two_site_scalar_explicit_zero_velocity_two_step_inward`; a general
+   finite-horizon margin or preparation-independent attraction theorem remains
+   open.

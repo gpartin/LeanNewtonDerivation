@@ -451,6 +451,89 @@ theorem two_site_scalar_explicit_zero_velocity_step_inward :
   have h := two_site_scalar_explicit_zero_velocity_step_positive
   nlinarith
 
+/-!
+The same fixed release can be followed for a second exact centered update.
+The first-step coefficients are fed back as the current layer, while the
+original coefficients remain the previous layer.  This is still a finite
+certificate for one prepared release; it is not a claim that the margin is an
+invariant of all later states.
+-/
+
+set_option maxHeartbeats 5000000 in
+theorem two_site_scalar_explicit_zero_velocity_two_step_positive :
+    let a₁ := twoSiteScalarNextA (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    let b₁ := twoSiteScalarNextB (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    let c₁ := twoSiteScalarNextC (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    let d₁ := twoSiteScalarNextD (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    0 < twoSiteScalarOverlap
+      (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁)
+      (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁)
+      (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁)
+      (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁) := by
+  dsimp
+  norm_num (config := { maxSteps := 1000000 })
+    [twoSiteScalarOverlap, twoSiteScalarOverlapComplex,
+      twoSiteScalarNextA, twoSiteScalarNextB, twoSiteScalarNextC,
+      twoSiteScalarNextD, LeanGauge.acceleration, LeanGauge.force,
+      LeanGauge.probe, substratePotentialFirstVariation,
+      substrateSitePotentialFirstVariation, substrateRadialWellFirstVariation,
+      exteriorAreaBondFirstVariation, substrateChiSpringBondFirstVariation,
+      bondAreaDifference, bondAreaFirstVariation, wedgeFirstVariation,
+      wedgeSecondVariation, chiBondDifference, chiBondFirstVariation,
+      c3RealPair, c3Zero, twoSiteScalarState, twoSiteGeometry, c19Bond,
+      c19Weight, stateLine, c3Line, c3Add, c3ScaleReal, difference, wedge,
+      basis, density, chi0, Fintype.sum_bool, Fintype.sum_prod_type,
+      Fin.sum_univ_succ, Complex.normSq, Complex.mul_re, Complex.mul_im]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem two_site_scalar_explicit_zero_velocity_two_step_inward :
+    let a₁ := twoSiteScalarNextA (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    let b₁ := twoSiteScalarNextB (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    let c₁ := twoSiteScalarNextC (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    let d₁ := twoSiteScalarNextD (1/100 : ℝ)
+      1 Complex.I 1 1 1 Complex.I 1 1
+    directedCurrentMoment twoSiteGeometry
+      (twoSiteScalarState
+        (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁)
+        (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁)
+        (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁)
+        (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 a₁ b₁ c₁ d₁))
+      twoSiteCoordinate < 0 := by
+  dsimp
+  rw [two_site_scalar_moment_formula]
+  change -(96 : ℝ) / 361 *
+      twoSiteScalarOverlap
+        (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1
+          (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1))
+        (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1
+          (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1))
+        (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1
+          (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1))
+        (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1
+          (twoSiteScalarNextA (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextB (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextC (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)
+          (twoSiteScalarNextD (1/100 : ℝ) 1 Complex.I 1 1 1 Complex.I 1 1)) < 0
+  have h := two_site_scalar_explicit_zero_velocity_two_step_positive
+  nlinarith
+
 theorem two_site_phase_area_false (z : ℂ) :
     areaField (twoSitePhaseState z) false = basis 0 := by
   funext component
