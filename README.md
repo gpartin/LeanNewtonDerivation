@@ -328,3 +328,11 @@ four next scalar coefficients is exactly the centered Verlet combination of
 the two prior coefficients plus the corresponding action-derived acceleration.
 The sustained inward-current sign remains open; the recurrence is not being
 silently treated as a sign-preservation theorem.
+
+Lean also proves `two_site_scalar_positive_overlap_not_unconditional`: the
+sign cannot be an unconditional invariant of the recurrence. At `h = 0`, the
+positive-overlap current layer `(a,b,c,d)=(1,I,1,1)` with a compatible
+previous coefficient `b₀=3I` produces `b₂=-I`, reversing the overlap sign.
+This is a centered-update counterexample, not a v40.5 force modification. A
+real persistence theorem therefore needs a restriction on the previous layer,
+step size, or a separately derived invariant mode.

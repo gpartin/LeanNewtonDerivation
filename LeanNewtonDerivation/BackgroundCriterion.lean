@@ -287,6 +287,19 @@ theorem two_site_scalar_update_coefficient_recurrence
   repeat' constructor
   all_goals simp [basis]
 
+theorem two_site_scalar_positive_overlap_not_unconditional :
+    ¬ (∀ (h : ℝ) (a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ : ℂ),
+      0 < (star (c₁ * a₁) * (d₁ * b₁)).im →
+      0 < (star (twoSiteScalarNextC h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ *
+          twoSiteScalarNextA h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁) *
+        (twoSiteScalarNextD h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ *
+          twoSiteScalarNextB h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)).im) := by
+  intro hpersist
+  have hbad := hpersist 0 1 (3 * Complex.I) 1 1 1 Complex.I 1 1 (by
+    norm_num)
+  norm_num [twoSiteScalarNextA, twoSiteScalarNextB,
+    twoSiteScalarNextC, twoSiteScalarNextD] at hbad
+
 theorem two_site_phase_area_false (z : ℂ) :
     areaField (twoSitePhaseState z) false = basis 0 := by
   funext component

@@ -1753,3 +1753,8 @@ must be shown to survive free coupled evolution.
    exact four scalar centered recurrences, each retaining the full action-
    derived acceleration. A sustained current sign remains open because the
    recurrence is nonlinear and no positivity invariant has yet been proved.
+   The unconditional version is refuted by
+   `two_site_scalar_positive_overlap_not_unconditional`: at zero step size,
+   an allowed previous layer reverses the next overlap sign. The remaining
+   task is to derive and prove a physically admissible restriction on the
+   previous layer/step size, or to find a genuine invariant mode.
