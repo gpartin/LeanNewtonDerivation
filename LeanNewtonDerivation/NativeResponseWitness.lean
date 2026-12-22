@@ -33,6 +33,20 @@ theorem two_site_action_update_inward_current_witness (h : ℝ) :
   rw [hstep]
   exact two_site_phase_twist_native_moment_inward
 
+/-!
+The compatible turning-point layer preserves this inward moment.  Thus the
+finite witness is not, by itself, an acceleration proof: the exact current
+moment variation entering the center-of-charge theorem is zero.
+-/
+theorem two_site_action_update_current_moment_variation_zero (h : ℝ) :
+    directedCurrentMoment twoSiteGeometry
+        (LeanGauge.advance h (c19Bond twoSiteGeometry)
+          (twoSiteTurningPrevious h) twoSiteState)
+        twoSiteCoordinate -
+      directedCurrentMoment twoSiteGeometry twoSiteState twoSiteCoordinate = 0 := by
+  rw [two_site_turning_step_returns_candidate]
+  ring
+
 end LeanNewton
 
 end

@@ -1904,3 +1904,10 @@ twisted state with a strictly inward native area-current moment and a nonzero
 native acceleration. The witness is finite and action-derived, but it does not
 identify that current with the center-of-charge current variation or establish
 an inverse-square coefficient. Those are still required for Newton closure.
+
+`NativeResponseWitness.lean` also proves
+`two_site_action_update_current_moment_variation_zero`: on this compatible
+turning-point history the inward native moment is exactly unchanged across the
+update. Hence this witness cannot be promoted to a center acceleration by
+itself; the missing packet-specific current-variation theorem remains a real
+obligation, not a documentation gap.

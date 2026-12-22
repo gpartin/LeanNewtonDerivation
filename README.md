@@ -415,3 +415,9 @@ centered update has a committed state with strictly inward native area-current
 moment and nonzero native acceleration. This is an action-level existence
 witness, not a center-of-charge theorem, an inverse-square limit, or a
 preparation-independent free-fall result.
+
+The same file proves `two_site_action_update_current_moment_variation_zero`.
+For that compatible turning-point history, the inward native moment is exactly
+unchanged across the update. Therefore the witness supplies a current but no
+current variation, which is the precise obstruction to reading it as a
+center-of-charge acceleration.

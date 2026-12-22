@@ -100,6 +100,7 @@ run_cmd do
 #print axioms LeanNewton.centered_center_acceleration_zero_of_zero_current
 #print axioms LeanNewton.kinematic_hypotheses_do_not_force_newton_response
 #print axioms LeanNewton.two_site_action_update_inward_current_witness
+#print axioms LeanNewton.two_site_action_update_current_moment_variation_zero
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin
