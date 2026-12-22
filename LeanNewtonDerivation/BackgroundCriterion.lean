@@ -309,8 +309,11 @@ cannot flip on that step.  This is a sufficient certificate, not an assumption
 that all releases satisfy it.
 -/
 
+def twoSiteScalarOverlapComplex (a b c d : ℂ) : ℂ :=
+  star (c * a) * (d * b)
+
 def twoSiteScalarOverlap (a b c d : ℂ) : ℝ :=
-  (star (c * a) * (d * b)).im
+  (twoSiteScalarOverlapComplex a b c d).im
 
 def twoSiteScalarNextOverlap (h : ℝ)
     (a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ : ℂ) : ℝ :=
@@ -319,6 +322,66 @@ def twoSiteScalarNextOverlap (h : ℝ)
     (twoSiteScalarNextB h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
     (twoSiteScalarNextC h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
     (twoSiteScalarNextD h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
+
+theorem two_site_scalar_overlap_change_bound
+    (a₁ b₁ c₁ d₁ a₂ b₂ c₂ d₂ : ℂ) :
+    |twoSiteScalarOverlap a₂ b₂ c₂ d₂ - twoSiteScalarOverlap a₁ b₁ c₁ d₁| ≤
+      (‖c₂‖ * ‖a₂-a₁‖ + ‖c₂-c₁‖ * ‖a₁‖) * (‖d₂‖ * ‖b₂‖) +
+      ‖c₁‖ * ‖a₁‖ * (‖d₂‖ * ‖b₂-b₁‖ + ‖d₂-d₁‖ * ‖b₁‖) := by
+  have hca : ‖star (c₂*a₂) - star (c₁*a₁)‖ ≤
+      ‖c₂‖ * ‖a₂-a₁‖ + ‖c₂-c₁‖ * ‖a₁‖ := by
+    rw [← star_sub, norm_star]
+    calc
+      ‖c₂ * a₂ - c₁ * a₁‖ = ‖c₂ * (a₂-a₁) + (c₂-c₁) * a₁‖ := by
+        congr 1
+        ring
+      _ ≤ ‖c₂ * (a₂-a₁)‖ + ‖(c₂-c₁) * a₁‖ := norm_add_le _ _
+      _ = ‖c₂‖ * ‖a₂-a₁‖ + ‖c₂-c₁‖ * ‖a₁‖ := by rw [norm_mul, norm_mul]
+  have hdb : ‖d₂*b₂ - d₁*b₁‖ ≤
+      ‖d₂‖ * ‖b₂-b₁‖ + ‖d₂-d₁‖ * ‖b₁‖ := by
+    calc
+      ‖d₂ * b₂ - d₁ * b₁‖ = ‖d₂ * (b₂-b₁) + (d₂-d₁) * b₁‖ := by
+        congr 1
+        ring
+      _ ≤ ‖d₂ * (b₂-b₁)‖ + ‖(d₂-d₁) * b₁‖ := norm_add_le _ _
+      _ = ‖d₂‖ * ‖b₂-b₁‖ + ‖d₂-d₁‖ * ‖b₁‖ := by rw [norm_mul, norm_mul]
+  have hprod : twoSiteScalarOverlapComplex a₂ b₂ c₂ d₂ -
+      twoSiteScalarOverlapComplex a₁ b₁ c₁ d₁ =
+      (star (c₂*a₂) - star (c₁*a₁)) * (d₂*b₂) +
+      star (c₁*a₁) * (d₂*b₂-d₁*b₁) := by
+    simp only [twoSiteScalarOverlapComplex]
+    ring
+  calc
+    |twoSiteScalarOverlap a₂ b₂ c₂ d₂ - twoSiteScalarOverlap a₁ b₁ c₁ d₁| =
+        |(twoSiteScalarOverlapComplex a₂ b₂ c₂ d₂ -
+          twoSiteScalarOverlapComplex a₁ b₁ c₁ d₁).im| := by
+      simp only [twoSiteScalarOverlap, Complex.sub_im]
+    _ ≤ ‖twoSiteScalarOverlapComplex a₂ b₂ c₂ d₂ -
+        twoSiteScalarOverlapComplex a₁ b₁ c₁ d₁‖ := Complex.abs_im_le_norm _
+    _ = ‖(star (c₂*a₂) - star (c₁*a₁)) * (d₂*b₂) +
+        star (c₁*a₁) * (d₂*b₂-d₁*b₁)‖ := by rw [hprod]
+    _ ≤ ‖(star (c₂*a₂) - star (c₁*a₁)) * (d₂*b₂)‖ +
+        ‖star (c₁*a₁) * (d₂*b₂-d₁*b₁)‖ := norm_add_le _ _
+    _ = ‖star (c₂*a₂) - star (c₁*a₁)‖ * (‖d₂‖ * ‖b₂‖) +
+        (‖c₁‖ * ‖a₁‖) * ‖d₂*b₂-d₁*b₁‖ := by
+      simp only [norm_mul, norm_star]
+    _ ≤ (‖c₂‖ * ‖a₂-a₁‖ + ‖c₂-c₁‖ * ‖a₁‖) *
+          (‖d₂‖ * ‖b₂‖) +
+        ‖c₁‖ * ‖a₁‖ * (‖d₂‖ * ‖b₂-b₁‖ + ‖d₂-d₁‖ * ‖b₁‖) := by
+      have hdb₂ : 0 ≤ ‖d₂‖ * ‖b₂‖ :=
+        mul_nonneg (norm_nonneg _) (norm_nonneg _)
+      have hca₁ : 0 ≤ ‖c₁‖ * ‖a₁‖ :=
+        mul_nonneg (norm_nonneg _) (norm_nonneg _)
+      calc
+        _ ≤ (‖c₂‖ * ‖a₂-a₁‖ + ‖c₂-c₁‖ * ‖a₁‖) *
+            (‖d₂‖ * ‖b₂‖) +
+            (‖c₁‖ * ‖a₁‖) * ‖d₂*b₂-d₁*b₁‖ :=
+          add_le_add
+            (mul_le_mul_of_nonneg_right hca hdb₂)
+            (le_refl _)
+        _ ≤ _ := add_le_add
+          (le_refl _)
+          (mul_le_mul_of_nonneg_left hdb hca₁)
 
 theorem two_site_scalar_positive_overlap_of_margin
     (current next : ℝ) (hphase : 0 < current)

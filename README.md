@@ -339,6 +339,9 @@ step size, or a separately derived invariant mode. The conditional theorem
 `two_site_scalar_positive_overlap_of_margin` now proves the exact sufficient
 one-step certificate: a positive current overlap remains positive when the
 action-derived recurrence changes it by less than that positive margin.
+`two_site_scalar_overlap_change_bound` bounds that overlap change by the norms
+of the four coefficient changes and the endpoint amplitudes, so the margin
+test can be checked against the actual recurrence rather than a guessed force.
 `two_site_scalar_positive_overlap_on_finite_history` lifts the same certificate
 by induction across any finite history. These results are conditional bounds;
 they do not yet prove that a v40.5 release supplies the required margin at every

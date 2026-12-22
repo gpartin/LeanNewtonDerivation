@@ -1757,6 +1757,8 @@ must be shown to survive free coupled evolution.
    theorem `two_site_scalar_positive_overlap_of_margin` proves one-step sign
    preservation whenever the recurrence change is smaller than the current
    positive margin, and
+   `two_site_scalar_overlap_change_bound` bounds that change using the four
+   coefficient displacements and endpoint norms, and
    `two_site_scalar_positive_overlap_on_finite_history` proves the corresponding
    finite-horizon induction. What remains is to derive that margin bound from a
    physically generated v40.5 release (or prove a genuine invariant mode); the
