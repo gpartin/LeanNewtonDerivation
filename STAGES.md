@@ -1774,3 +1774,8 @@ must be shown to survive free coupled evolution.
    open. The third exact update also passes through
    `two_site_scalar_explicit_zero_velocity_three_step_positive` and
    `two_site_scalar_explicit_zero_velocity_three_step_inward`.
+   `two_site_scalar_positive_overlap_of_uniform_margin` now proves the
+   general finite-horizon implication from bounded coefficient norms, bounded
+   displacements, and the explicit budget
+   `N * 4 * M^3 * eps < initial overlap`; establishing those bounds for a
+   physically generated release remains the open dynamical step.

@@ -345,7 +345,12 @@ test can be checked against the actual recurrence rather than a guessed force.
 `two_site_scalar_positive_overlap_on_finite_history` lifts the same certificate
 by induction across any finite history. These results are conditional bounds;
 they do not yet prove that a v40.5 release supplies the required margin at every
-step. One concrete zero-velocity release is now certified at `h = 1/100`:
+step. The general theorem `two_site_scalar_positive_overlap_of_uniform_margin`
+now packages the missing implication: if coefficient norms are bounded by `M`,
+each step moves by at most `eps`, and `N * 4 * M^3 * eps` is below the initial
+overlap, positivity follows across the entire finite horizon. It exposes the
+remaining physical hypotheses rather than assuming them. One concrete
+zero-velocity release is now certified at `h = 1/100`:
 `two_site_scalar_explicit_zero_velocity_step_positive` proves the exact
 action-derived next overlap remains positive, and
 `two_site_scalar_explicit_zero_velocity_step_inward` converts it to a negative

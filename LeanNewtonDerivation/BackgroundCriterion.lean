@@ -404,6 +404,129 @@ theorem two_site_scalar_positive_overlap_on_finite_history
       linarith
 
 /-!
+This packages the overlap bound into a reusable finite-horizon criterion.  If
+all four scalar coefficients stay within `M`, every coefficient displacement
+is at most `eps`, and the accumulated budget `N * 4 * M^3 * eps` is smaller
+than the initial positive overlap, the full action-derived recurrence cannot
+flip the current sign during the declared horizon.  The theorem supplies the
+margin assumptions explicitly; it does not assert that an arbitrary release
+automatically satisfies them.
+-/
+
+set_option maxHeartbeats 3000000 in
+theorem two_site_scalar_positive_overlap_of_uniform_margin
+    (N : ℕ) (a b c d : ℕ → ℂ) (M eps : ℝ)
+    (hM : 0 ≤ M) (heps : 0 ≤ eps)
+    (hamp : ∀ n ≤ N,
+      ‖a n‖ ≤ M ∧ ‖b n‖ ≤ M ∧ ‖c n‖ ≤ M ∧ ‖d n‖ ≤ M)
+    (hstep : ∀ n < N,
+      ‖a (n + 1) - a n‖ ≤ eps ∧
+      ‖b (n + 1) - b n‖ ≤ eps ∧
+      ‖c (n + 1) - c n‖ ≤ eps ∧
+      ‖d (n + 1) - d n‖ ≤ eps)
+    (h0 : 0 < twoSiteScalarOverlap (a 0) (b 0) (c 0) (d 0))
+    (hbudget : (N : ℝ) * (4 * M ^ 3 * eps) <
+      twoSiteScalarOverlap (a 0) (b 0) (c 0) (d 0)) :
+    ∀ n ≤ N, 0 < twoSiteScalarOverlap (a n) (b n) (c n) (d n) := by
+  let overlap : ℕ → ℝ := fun n =>
+    twoSiteScalarOverlap (a n) (b n) (c n) (d n)
+  let C : ℝ := 4 * M ^ 3 * eps
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    positivity
+  have hchange : ∀ n < N, |overlap (n + 1) - overlap n| ≤ C := by
+    intro n hn
+    have hn0 : n ≤ N := by omega
+    have hn1 : n + 1 ≤ N := by omega
+    rcases hamp n hn0 with ⟨ha0, hb0, hc0, hd0⟩
+    rcases hamp (n + 1) hn1 with ⟨ha1, hb1, hc1, hd1⟩
+    rcases hstep n hn with ⟨hda, hdbDiff, hdc, hdd⟩
+    have hbound := two_site_scalar_overlap_change_bound
+      (a n) (b n) (c n) (d n)
+      (a (n + 1)) (b (n + 1)) (c (n + 1)) (d (n + 1))
+    have hca : ‖c (n + 1)‖ * ‖a (n + 1) - a n‖ ≤ M * eps := by
+      exact mul_le_mul hc1 hda (norm_nonneg _) hM
+    have hca' : ‖c (n + 1) - c n‖ * ‖a n‖ ≤ eps * M := by
+      exact mul_le_mul hdc ha0 (norm_nonneg _) heps
+    have hdbBound : ‖d (n + 1)‖ * ‖b (n + 1)‖ ≤ M * M := by
+      exact mul_le_mul hd1 hb1 (norm_nonneg _) hM
+    have hdbStep : ‖d (n + 1)‖ * ‖b (n + 1) - b n‖ ≤ M * eps := by
+      exact mul_le_mul hd1 hdbDiff (norm_nonneg _) hM
+    have hdd' : ‖d (n + 1) - d n‖ * ‖b n‖ ≤ eps * M := by
+      exact mul_le_mul hdd hb0 (norm_nonneg _) heps
+    have hca0 : ‖c n‖ * ‖a n‖ ≤ M * M := by
+      exact mul_le_mul hc0 ha0 (norm_nonneg _) hM
+    have hupper :
+        (‖c (n + 1)‖ * ‖a (n + 1) - a n‖ +
+          ‖c (n + 1) - c n‖ * ‖a n‖) *
+            (‖d (n + 1)‖ * ‖b (n + 1)‖) +
+          ‖c n‖ * ‖a n‖ *
+            (‖d (n + 1)‖ * ‖b (n + 1) - b n‖ +
+              ‖d (n + 1) - d n‖ * ‖b n‖) ≤ C := by
+      have hsum₁ :
+          ‖c (n + 1)‖ * ‖a (n + 1) - a n‖ +
+            ‖c (n + 1) - c n‖ * ‖a n‖ ≤ M * eps + eps * M :=
+        add_le_add hca hca'
+      have hsum₂ :
+          ‖d (n + 1)‖ * ‖b (n + 1) - b n‖ +
+            ‖d (n + 1) - d n‖ * ‖b n‖ ≤ M * eps + eps * M :=
+        add_le_add hdbStep hdd'
+      have hterm₁ :
+          (‖c (n + 1)‖ * ‖a (n + 1) - a n‖ +
+            ‖c (n + 1) - c n‖ * ‖a n‖) *
+              (‖d (n + 1)‖ * ‖b (n + 1)‖) ≤
+            (M * eps + eps * M) * (M * M) := by
+        calc
+          _ ≤ (M * eps + eps * M) *
+              (‖d (n + 1)‖ * ‖b (n + 1)‖) :=
+            mul_le_mul_of_nonneg_right hsum₁
+              (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+          _ ≤ (M * eps + eps * M) * (M * M) :=
+            mul_le_mul_of_nonneg_left hdbBound (by positivity)
+      have hterm₂ :
+          ‖c n‖ * ‖a n‖ *
+            (‖d (n + 1)‖ * ‖b (n + 1) - b n‖ +
+              ‖d (n + 1) - d n‖ * ‖b n‖) ≤
+            (M * M) * (M * eps + eps * M) := by
+        calc
+          _ ≤ (M * M) *
+              (‖d (n + 1)‖ * ‖b (n + 1) - b n‖ +
+                ‖d (n + 1) - d n‖ * ‖b n‖) :=
+            mul_le_mul_of_nonneg_right hca0 (by positivity)
+          _ ≤ (M * M) * (M * eps + eps * M) :=
+            mul_le_mul_of_nonneg_left hsum₂ (by positivity)
+      calc
+        _ ≤ (M * eps + eps * M) * (M * M) +
+              (M * M) * (M * eps + eps * M) := add_le_add hterm₁ hterm₂
+        _ = C := by dsimp [C]; ring
+    dsimp [overlap, C]
+    exact hbound.trans hupper
+  have hlower : ∀ n ≤ N, overlap n ≥ overlap 0 - (n : ℝ) * C := by
+    intro n hn
+    induction n with
+    | zero => simp
+    | succ n ih =>
+        have hlt : n < N := by omega
+        have hdown : overlap (n + 1) ≥ overlap n - C := by
+          have h := (abs_le.mp (hchange n hlt)).1
+          linarith
+        rw [Nat.cast_succ]
+        have hi := ih (by omega)
+        linarith
+  have hstep_margin : ∀ n < N, |overlap (n + 1) - overlap n| < overlap n := by
+    intro n hn
+    have hn0 : n ≤ N := by omega
+    have hlower_n := hlower n hn0
+    have hcast : (n + 1 : ℝ) ≤ (N : ℝ) := by
+      exact_mod_cast (Nat.succ_le_of_lt hn)
+    have hscaled : (n + 1 : ℝ) * C ≤ (N : ℝ) * C := by
+      exact mul_le_mul_of_nonneg_right hcast hC
+    have hleft : C < overlap 0 - (n : ℝ) * C := by
+      nlinarith [hbudget, hscaled]
+    exact lt_of_le_of_lt (hchange n hn) (lt_of_lt_of_le hleft hlower_n)
+  exact two_site_scalar_positive_overlap_on_finite_history N overlap h0 hstep_margin
+
+/-!
 This is one concrete action-derived release certificate.  The current and
 previous scalar layers are both `(a,b,c,d) = (1,I,1,1)`, so the release starts
 with zero centered velocity but nonzero v40.5 acceleration.  At the explicit
