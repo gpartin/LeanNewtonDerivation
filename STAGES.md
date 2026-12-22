@@ -1751,10 +1751,13 @@ must be shown to survive free coupled evolution.
    acceleration has no Psi components 0/2 and no chi components 1/2 for this
    ansatz. `two_site_scalar_update_coefficient_recurrence` now exposes the
    exact four scalar centered recurrences, each retaining the full action-
-   derived acceleration. A sustained current sign remains open because the
-   recurrence is nonlinear and no positivity invariant has yet been proved.
-   The unconditional version is refuted by
+   derived acceleration. The unconditional sign claim is refuted by
    `two_site_scalar_positive_overlap_not_unconditional`: at zero step size,
-   an allowed previous layer reverses the next overlap sign. The remaining
-   task is to derive and prove a physically admissible restriction on the
-   previous layer/step size, or to find a genuine invariant mode.
+   an allowed previous layer reverses the next overlap sign. The conditional
+   theorem `two_site_scalar_positive_overlap_of_margin` proves one-step sign
+   preservation whenever the recurrence change is smaller than the current
+   positive margin, and
+   `two_site_scalar_positive_overlap_on_finite_history` proves the corresponding
+   finite-horizon induction. What remains is to derive that margin bound from a
+   physically generated v40.5 release (or prove a genuine invariant mode); the
+   conditional certificate alone does not close sustained Newtonian attraction.

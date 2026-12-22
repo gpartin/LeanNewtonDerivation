@@ -335,4 +335,11 @@ positive-overlap current layer `(a,b,c,d)=(1,I,1,1)` with a compatible
 previous coefficient `b₀=3I` produces `b₂=-I`, reversing the overlap sign.
 This is a centered-update counterexample, not a v40.5 force modification. A
 real persistence theorem therefore needs a restriction on the previous layer,
-step size, or a separately derived invariant mode.
+step size, or a separately derived invariant mode. The conditional theorem
+`two_site_scalar_positive_overlap_of_margin` now proves the exact sufficient
+one-step certificate: a positive current overlap remains positive when the
+action-derived recurrence changes it by less than that positive margin.
+`two_site_scalar_positive_overlap_on_finite_history` lifts the same certificate
+by induction across any finite history. These results are conditional bounds;
+they do not yet prove that a v40.5 release supplies the required margin at every
+step.

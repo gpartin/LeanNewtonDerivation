@@ -300,6 +300,46 @@ theorem two_site_scalar_positive_overlap_not_unconditional :
   norm_num [twoSiteScalarNextA, twoSiteScalarNextB,
     twoSiteScalarNextC, twoSiteScalarNextD] at hbad
 
+/-!
+The counterexample above is deliberately unrestricted in its previous layer.
+For a physically generated release, the useful statement is a certified
+finite-step margin condition: if the action-derived centered recurrence changes
+the overlap by less than its current positive margin, the inward-current sign
+cannot flip on that step.  This is a sufficient certificate, not an assumption
+that all releases satisfy it.
+-/
+
+def twoSiteScalarOverlap (a b c d : ℂ) : ℝ :=
+  (star (c * a) * (d * b)).im
+
+def twoSiteScalarNextOverlap (h : ℝ)
+    (a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ : ℂ) : ℝ :=
+  twoSiteScalarOverlap
+    (twoSiteScalarNextA h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
+    (twoSiteScalarNextB h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
+    (twoSiteScalarNextC h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
+    (twoSiteScalarNextD h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁)
+
+theorem two_site_scalar_positive_overlap_of_margin
+    (current next : ℝ) (hphase : 0 < current)
+    (hchange : |next - current| < current) : 0 < next := by
+  have hlower := (abs_lt.mp hchange).1
+  have hphase' : 0 < current := hphase
+  linarith only [hphase', hlower]
+
+theorem two_site_scalar_positive_overlap_on_finite_history
+    (N : ℕ) (overlap : ℕ → ℝ)
+    (h0 : 0 < overlap 0)
+    (hstep : ∀ n < N, |overlap (n + 1) - overlap n| < overlap n) :
+    ∀ n ≤ N, 0 < overlap n := by
+  intro n hn
+  induction n with
+  | zero => exact h0
+  | succ n ih =>
+      have hlt : n < N := by omega
+      have hlower := (abs_lt.mp (hstep n hlt)).1
+      linarith
+
 theorem two_site_phase_area_false (z : ℂ) :
     areaField (twoSitePhaseState z) false = basis 0 := by
   funext component
