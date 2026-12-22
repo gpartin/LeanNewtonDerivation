@@ -1749,5 +1749,7 @@ must be shown to survive free coupled evolution.
    fitted here. The companion theorem
    `two_site_scalar_acceleration_support` proves that the full v40.5
    acceleration has no Psi components 0/2 and no chi components 1/2 for this
-   ansatz. The centered-update packaging and explicit coefficient recurrence
-   remain open; so does a sustained current sign.
+   ansatz. `two_site_scalar_update_coefficient_recurrence` now exposes the
+   exact four scalar centered recurrences, each retaining the full action-
+   derived acceleration. A sustained current sign remains open because the
+   recurrence is nonlinear and no positivity invariant has yet been proved.

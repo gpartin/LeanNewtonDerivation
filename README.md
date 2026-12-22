@@ -323,4 +323,8 @@ Psi components 0/2 and no chi components 1/2 for every choice of `a b c d`.
 Thus the four-coordinate ansatz has no vector-component leakage under the full
 v40.5 force. This is the first half of closure, not a claim that the centered
 update has yet been packaged as a four-coefficient recurrence: that recurrence
-and the sustained inward-current sign remain open.
+is now exposed by `two_site_scalar_update_coefficient_recurrence`: each of the
+four next scalar coefficients is exactly the centered Verlet combination of
+the two prior coefficients plus the corresponding action-derived acceleration.
+The sustained inward-current sign remains open; the recurrence is not being
+silently treated as a sign-preservation theorem.

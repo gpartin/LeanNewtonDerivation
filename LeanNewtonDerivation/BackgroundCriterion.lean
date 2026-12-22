@@ -233,6 +233,60 @@ theorem two_site_scalar_acceleration_support (a b c d : ℂ) :
        Fintype.sum_bool, Fintype.sum_prod_type, Fin.sum_univ_succ,
        Complex.normSq] <;> apply Complex.ext <;> norm_num
 
+/-!
+The scalar coefficient recurrence is recorded directly from the native
+centered update.  These definitions do not replace the action acceleration;
+they expose its four surviving coordinates for later sign analysis.
+-/
+
+def twoSiteScalarNextA (h : ℝ)
+    (a₀ _b₀ _c₀ _d₀ a₁ b₁ c₁ d₁ : ℂ) : ℂ :=
+  2 * a₁ - a₀ + (h : ℂ)^2 *
+    (LeanGauge.acceleration (twoSiteScalarState a₁ b₁ c₁ d₁)
+      (c19Bond twoSiteGeometry)).psi false 1
+
+def twoSiteScalarNextB (h : ℝ)
+    (_a₀ b₀ _c₀ _d₀ a₁ b₁ c₁ d₁ : ℂ) : ℂ :=
+  2 * b₁ - b₀ + (h : ℂ)^2 *
+    (LeanGauge.acceleration (twoSiteScalarState a₁ b₁ c₁ d₁)
+      (c19Bond twoSiteGeometry)).psi true 1
+
+def twoSiteScalarNextC (h : ℝ)
+    (_a₀ _b₀ c₀ _d₀ a₁ b₁ c₁ d₁ : ℂ) : ℂ :=
+  2 * c₁ - c₀ + (h : ℂ)^2 *
+    (LeanGauge.acceleration (twoSiteScalarState a₁ b₁ c₁ d₁)
+      (c19Bond twoSiteGeometry)).chi false 0
+
+def twoSiteScalarNextD (h : ℝ)
+    (_a₀ _b₀ _c₀ d₀ a₁ b₁ c₁ d₁ : ℂ) : ℂ :=
+  2 * d₁ - d₀ + (h : ℂ)^2 *
+    (LeanGauge.acceleration (twoSiteScalarState a₁ b₁ c₁ d₁)
+      (c19Bond twoSiteGeometry)).chi true 0
+
+set_option maxHeartbeats 1000000 in
+theorem two_site_scalar_update_coefficient_recurrence
+    (h : ℝ) (a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ : ℂ) :
+    (LeanGauge.advance h (c19Bond twoSiteGeometry)
+      (twoSiteScalarState a₀ b₀ c₀ d₀)
+      (twoSiteScalarState a₁ b₁ c₁ d₁)).psi false 1 =
+        twoSiteScalarNextA h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ ∧
+    (LeanGauge.advance h (c19Bond twoSiteGeometry)
+      (twoSiteScalarState a₀ b₀ c₀ d₀)
+      (twoSiteScalarState a₁ b₁ c₁ d₁)).psi true 1 =
+        twoSiteScalarNextB h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ ∧
+    (LeanGauge.advance h (c19Bond twoSiteGeometry)
+      (twoSiteScalarState a₀ b₀ c₀ d₀)
+      (twoSiteScalarState a₁ b₁ c₁ d₁)).chi false 0 =
+        twoSiteScalarNextC h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ ∧
+    (LeanGauge.advance h (c19Bond twoSiteGeometry)
+      (twoSiteScalarState a₀ b₀ c₀ d₀)
+      (twoSiteScalarState a₁ b₁ c₁ d₁)).chi true 0 =
+        twoSiteScalarNextD h a₀ b₀ c₀ d₀ a₁ b₁ c₁ d₁ := by
+  simp only [LeanGauge.advance, twoSiteScalarState, twoSiteScalarNextA,
+    twoSiteScalarNextB, twoSiteScalarNextC, twoSiteScalarNextD]
+  repeat' constructor
+  all_goals simp [basis]
+
 theorem two_site_phase_area_false (z : ℂ) :
     areaField (twoSitePhaseState z) false = basis 0 := by
   funext component
