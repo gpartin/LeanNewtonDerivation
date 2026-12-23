@@ -1930,3 +1930,14 @@ and the other is strictly inward. Thus the existing inverse-distance clock
 gradient does not, by itself, determine the material response. Newton closure
 requires a derived coupled Psi--chi packet relation, not an identification of
 the clock gradient with force by definition.
+
+### Conditional coupled packet response — PROVED
+
+`PacketResponse.lean` proves the exact two-site action response
+
+`M_out = -(96/361) * Im(relative Psi phase)`.
+
+If the packet phase is supplied by the clock-slope response, its outward moment
+has a proven (1/r^2) limit. This is not yet a free-packet theorem: the phase
+locking must still be derived from v40.5 evolution rather than supplied as an
+initial condition.

@@ -435,3 +435,10 @@ two native states can have identical chi-only clock data while their action
 outward moments differ (zero versus strictly inward). Therefore the existing
 clock-gradient theorem cannot determine material acceleration until a coupled
 Psi--chi packet-response relation is derived from the action.
+
+`PacketResponse.lean` supplies that relation for the explicit two-site phase
+family: its action moment is exactly `-(96/361)` times the relative Psi phase.
+When that phase is the clock-slope response, the moment converges to a positive
+constant times `1/r^2`. This is a conditional packet-response result; deriving
+that phase locking from a freely prepared v40.5 packet remains the final
+physical-response obligation.

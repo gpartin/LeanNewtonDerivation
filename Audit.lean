@@ -23,7 +23,8 @@ run_cmd do
     "LeanNewtonDerivation.NativeResponseWitness",
     "LeanNewtonDerivation.CenteredBalance",
     "LeanNewtonDerivation.ActionCenterBridge",
-    "LeanNewtonDerivation.SourceResponseObstruction"]
+    "LeanNewtonDerivation.SourceResponseObstruction",
+    "LeanNewtonDerivation.PacketResponse"]
     ++ ["LeanNewtonDerivation.BackgroundCriterion",
       "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound"]
   let env ← getEnv
@@ -106,6 +107,7 @@ run_cmd do
 #print axioms LeanNewton.action_phase_charge_first_moment_increment
 #print axioms LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
 #print axioms LeanNewton.two_site_clock_sector_does_not_determine_action_moment
+#print axioms LeanNewton.two_site_phase_action_response_clock_slope_limit
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin
