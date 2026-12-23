@@ -421,3 +421,11 @@ For that compatible turning-point history, the inward native moment is exactly
 unchanged across the update. Therefore the witness supplies a current but no
 current variation, which is the precise obstruction to reading it as a
 center-of-charge acceleration.
+
+`ActionCenterBridge.lean` now supplies the missing action-level bridge. It
+derives the phase-charge first-moment increment directly from the exact v40.5
+centered-update continuity law, and derives the centered center acceleration as
+the variation of the action's outward-flux moment divided by the conserved
+charge and timestep. No pair-current or force law is assumed. This closes the
+native action-to-center readout identity; the source-dependent inverse-square
+response remains a separate obligation.

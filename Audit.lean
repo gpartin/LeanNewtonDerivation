@@ -21,7 +21,8 @@ run_cmd do
     "LeanNewtonDerivation.NewtonComparison",
     "LeanNewtonDerivation.NewtonObstruction",
     "LeanNewtonDerivation.NativeResponseWitness",
-    "LeanNewtonDerivation.CenteredBalance"]
+    "LeanNewtonDerivation.CenteredBalance",
+    "LeanNewtonDerivation.ActionCenterBridge"]
     ++ ["LeanNewtonDerivation.BackgroundCriterion",
       "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound"]
   let env ← getEnv
@@ -101,6 +102,8 @@ run_cmd do
 #print axioms LeanNewton.kinematic_hypotheses_do_not_force_newton_response
 #print axioms LeanNewton.two_site_action_update_inward_current_witness
 #print axioms LeanNewton.two_site_action_update_current_moment_variation_zero
+#print axioms LeanNewton.action_phase_charge_first_moment_increment
+#print axioms LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
 #print axioms LeanNewton.two_site_scalar_positive_overlap_not_unconditional
 #print axioms LeanNewton.two_site_scalar_overlap_change_bound
 #print axioms LeanNewton.two_site_scalar_positive_overlap_of_margin

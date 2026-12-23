@@ -1911,3 +1911,13 @@ turning-point history the inward native moment is exactly unchanged across the
 update. Hence this witness cannot be promoted to a center acceleration by
 itself; the missing packet-specific current-variation theorem remains a real
 obligation, not a documentation gap.
+
+### Action-to-center readout bridge — PROVED
+
+`ActionCenterBridge.lean` proves the first-moment increment from
+`LeanGauge.Matter.continuity` for the complete v40.5 centered update. It then
+proves the exact centered center-of-charge acceleration identity as the change
+in the action-derived outward-flux moment divided by total phase charge and
+timestep. This removes the need to assume a separate pair-current law. It does
+not yet prove that the outward-flux moment has a preparation-independent
+inverse-square dependence on a source.
