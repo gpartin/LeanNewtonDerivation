@@ -12,6 +12,7 @@ import LeanNewtonDerivation.NewtonObstruction
 import LeanNewtonDerivation.NativeResponseWitness
 import LeanNewtonDerivation.CenteredBalance
 import LeanNewtonDerivation.ActionCenterBridge
+import LeanNewtonDerivation.SourceResponseObstruction
 import LeanNewtonDerivation.BackgroundCriterion
 import LeanNewtonDerivation.ActionBound
 import LeanNewtonDerivation.TemporalBound

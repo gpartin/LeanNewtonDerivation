@@ -1921,3 +1921,12 @@ in the action-derived outward-flux moment divided by total phase charge and
 timestep. This removes the need to assume a separate pair-current law. It does
 not yet prove that the outward-flux moment has a preparation-independent
 inverse-square dependence on a source.
+
+### Clock-to-action source response — OBSTRUCTION PROVED
+
+`SourceResponseObstruction.lean` constructs two native states with identical
+chi-only clock data but different action-derived outward moments: one is zero
+and the other is strictly inward. Thus the existing inverse-distance clock
+gradient does not, by itself, determine the material response. Newton closure
+requires a derived coupled Psi--chi packet relation, not an identification of
+the clock gradient with force by definition.

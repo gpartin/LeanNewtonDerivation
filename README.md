@@ -429,3 +429,9 @@ the variation of the action's outward-flux moment divided by the conserved
 charge and timestep. No pair-current or force law is assumed. This closes the
 native action-to-center readout identity; the source-dependent inverse-square
 response remains a separate obligation.
+
+`SourceResponseObstruction.lean` proves why that obligation cannot be skipped:
+two native states can have identical chi-only clock data while their action
+outward moments differ (zero versus strictly inward). Therefore the existing
+clock-gradient theorem cannot determine material acceleration until a coupled
+Psi--chi packet-response relation is derived from the action.
