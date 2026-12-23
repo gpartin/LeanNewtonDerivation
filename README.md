@@ -154,15 +154,15 @@ the standard Lean foundations. The discovery workflow indexes published proofs.
 The Lean verification command runs separately.
 
 The [gravity proof](https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d)
-provides the source and clock limit. [C19Core](https://github.com/gpartin/C19Core/tree/0bf8f898a7d44ce08b3eb03e52262fed489e6a40)
+provides the source and clock limit. [C19Core](https://github.com/gpartin/C19Core/tree/5c23753dadeb219dffe2400efdf8a5ca8737bae4)
 provides the native variational dynamics, centered recurrence, and the
-occupied-background contract. The audit and verification scripts adapt the
+occupied-background contract, and the shared directed action flux. The audit and verification scripts adapt the
 MIT-licensed gravity project tooling.
 
 ## Occupied-background contract
 
 The Newton development now consumes C19Core at commit
-`0bf8f898a7d44ce08b3eb03e52262fed489e6a40`, which adds an action-level
+`5c23753dadeb219dffe2400efdf8a5ca8737bae4`, which includes an action-level
 certificate for a populated substrate. `LeanNewtonDerivation.OccupiedBackground`
 repackages the existing two-field native state without adding a field or force.
 It proves:
@@ -433,7 +433,8 @@ moment and nonzero native acceleration. This is an action-level existence
 witness, not a center-of-charge theorem, an inverse-square limit, or a
 preparation-independent free-fall result.
 
-The same file proves `two_site_action_update_current_moment_variation_zero`.
+As a supporting consequence of the existing centered-update reversibility theorem,
+`two_site_action_update_current_moment_variation_zero` records the witness limitation.
 For that compatible turning-point history, the inward native moment is exactly
 unchanged across the update. Therefore the witness supplies a current but no
 current variation, which is the precise obstruction to reading it as a

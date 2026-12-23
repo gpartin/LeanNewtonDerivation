@@ -1,4 +1,5 @@
 import LeanNewtonDerivation.Continuity
+import C19Core.Geometry
 
 noncomputable section
 
