@@ -44,7 +44,7 @@ theorem two_site_scalar_accA_formula (a b c d : ℂ) :
       (48 / (361 : ℝ)) * (d * b - c * a) * star c := by
   unfold twoSiteScalarAccA
   unfold_two_site_force
-  apply Complex.ext <;> norm_num <;> push_cast <;> ring
+  apply Complex.ext <;> norm_num <;> ring
 
 set_option maxHeartbeats 6000000 in
 theorem two_site_scalar_accB_formula (a b c d : ℂ) :
@@ -53,7 +53,7 @@ theorem two_site_scalar_accB_formula (a b c d : ℂ) :
       (48 / (361 : ℝ)) * (c * a - d * b) * star d := by
   unfold twoSiteScalarAccB
   unfold_two_site_force
-  apply Complex.ext <;> norm_num <;> push_cast <;> ring
+  apply Complex.ext <;> norm_num <;> ring
 
 set_option maxHeartbeats 6000000 in
 theorem two_site_scalar_accC_formula (a b c d : ℂ) :
@@ -64,7 +64,7 @@ theorem two_site_scalar_accC_formula (a b c d : ℂ) :
       48 * (c - d) := by
   unfold twoSiteScalarAccC
   unfold_two_site_force
-  apply Complex.ext <;> norm_num <;> push_cast <;> norm_cast <;> ring
+  apply Complex.ext <;> norm_num <;> norm_cast <;> ring
 
 set_option maxHeartbeats 6000000 in
 theorem two_site_scalar_accD_formula (a b c d : ℂ) :
@@ -75,7 +75,7 @@ theorem two_site_scalar_accD_formula (a b c d : ℂ) :
       48 * (d - c) := by
   unfold twoSiteScalarAccD
   unfold_two_site_force
-  apply Complex.ext <;> norm_num <;> push_cast <;> norm_cast <;> ring
+  apply Complex.ext <;> norm_num <;> norm_cast <;> ring
 
 def twoSiteScalarPsiAccelerationBound (M : ℝ) : ℝ :=
   2 * M^3 + (96 / 361) * M^3
