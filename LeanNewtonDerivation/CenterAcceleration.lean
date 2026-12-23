@@ -1,4 +1,7 @@
 import LeanNewtonDerivation.Continuity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 noncomputable section
 

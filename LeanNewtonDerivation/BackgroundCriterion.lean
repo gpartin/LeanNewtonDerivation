@@ -27,36 +27,108 @@ def twoSiteGeometry : C19Lattice Bool where
 
 def twoSiteCoordinate : Bool → ℝ := fun site => if site then 1 else 0
 
-def twoSiteState : State Bool where
-  chi := fun _ => basis 0
-  psi := fun site => if site then Complex.I • basis 1 else basis 1
-
-def twoSitePsiScaleDirection : State Bool where
-  chi := 0
-  psi := fun site => if site then c3Zero else basis 1
-
 def directedCurrentMoment (geometry : C19Lattice Bool)
     (state : State Bool) (coordinate : Bool → ℝ) : ℝ :=
   ∑ site, ∑ direction : C19Neighbor,
     (coordinate (geometry.neighbor site direction) - coordinate site) *
       nativeBondCurrent (c19Bond geometry (site, direction)) state
 
+/-!
+The smallest enlargement that can represent the observed action response has
+four complex scalar coordinates: one Ψ coefficient and one χ coefficient at
+each site, with the fixed transverse directions retained only as a symmetry
+ansatz.  This is a mode parameterization, not yet a claim that the ansatz is
+closed under the update.
+-/
+
+def twoSiteScalarState (a b c d : ℂ) : State Bool where
+  chi := fun site => if site then d • basis 0 else c • basis 0
+  psi := fun site => if site then b • basis 1 else a • basis 1
+
+private theorem scalar_basis_area (material regulator : ℂ) :
+    wedge (regulator • basis 0) (material • basis 1) =
+      (regulator * material) • basis 0 := by
+  funext component
+  fin_cases component <;> simp [wedge, basis, smul_eq_mul]
+
+theorem two_site_scalar_area_false (a b c d : ℂ) :
+    areaField (twoSiteScalarState a b c d) false = (c * a) • basis 0 := by
+  simpa [areaField, twoSiteScalarState] using scalar_basis_area a c
+
+theorem two_site_scalar_area_true (a b c d : ℂ) :
+    areaField (twoSiteScalarState a b c d) true = (d * b) • basis 0 := by
+  simpa [areaField, twoSiteScalarState] using scalar_basis_area b d
+
+theorem two_site_scalar_moment_formula (a b c d : ℂ) :
+    directedCurrentMoment twoSiteGeometry (twoSiteScalarState a b c d)
+      twoSiteCoordinate =
+      -(96 : ℝ) / 361 * (star (c * a) * (d * b)).im := by
+  unfold directedCurrentMoment
+  change (∑ site : Bool, ∑ direction : C19Neighbor,
+    ((if !site then 1 else 0) - (if site then 1 else 0)) *
+      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction))
+        (twoSiteScalarState a b c d)) = _
+  rw [Fintype.sum_bool]
+  simp [twoSiteGeometry, two_site_scalar_area_false,
+    two_site_scalar_area_true, nativeBondCurrent_eq_inner, c19Bond, LeanDirac.inner,
+    basis, chi0, c19Weight, Fin.sum_univ_succ]
+  ring
+
+theorem two_site_scalar_moment_inward_of_positive_imag
+    (a b c d : ℂ) (hphase : 0 < (star (c * a) * (d * b)).im) :
+    directedCurrentMoment twoSiteGeometry (twoSiteScalarState a b c d)
+      twoSiteCoordinate < 0 := by
+  rw [two_site_scalar_moment_formula]
+  nlinarith
+
+/-!
+The phase-twisted seed belongs to a one-parameter family.  This separates the
+geometric current sign from the particular quarter-turn value and gives the
+mode condition needed for a later rotating-background proof.
+-/
+
+def twoSitePhaseState (z : ℂ) : State Bool :=
+  twoSiteScalarState 1 z 1 1
+
+theorem two_site_phase_area_false (z : ℂ) :
+    areaField (twoSitePhaseState z) false = basis 0 := by
+  simpa [twoSitePhaseState] using two_site_scalar_area_false 1 z 1 1
+
+theorem two_site_phase_area_true (z : ℂ) :
+    areaField (twoSitePhaseState z) true = z • basis 0 := by
+  simpa [twoSitePhaseState] using two_site_scalar_area_true 1 z 1 1
+
+theorem two_site_phase_moment_formula (z : ℂ) :
+    directedCurrentMoment twoSiteGeometry (twoSitePhaseState z)
+      twoSiteCoordinate = -(96 : ℝ) / 361 * z.im := by
+  simpa [twoSitePhaseState] using two_site_scalar_moment_formula 1 z 1 1
+
+theorem two_site_phase_moment_inward_of_positive_imag (z : ℂ)
+    (hz : 0 < z.im) :
+    directedCurrentMoment twoSiteGeometry (twoSitePhaseState z)
+      twoSiteCoordinate < 0 := by
+  rw [two_site_phase_moment_formula]
+  nlinarith
+
+def twoSiteState : State Bool :=
+  twoSitePhaseState Complex.I
+
+def twoSitePsiScaleDirection : State Bool where
+  chi := 0
+  psi := fun site => if site then c3Zero else basis 1
+
 theorem two_site_area_false :
     areaField twoSiteState false = basis 0 := by
-  funext component
-  fin_cases component <;>
-    simp [areaField, twoSiteState, wedge, basis]
+  exact two_site_phase_area_false Complex.I
 
 theorem two_site_area_true :
     areaField twoSiteState true = Complex.I • basis 0 := by
-  funext component
-  fin_cases component <;>
-    simp [areaField, twoSiteState, wedge, basis, smul_eq_mul]
+  exact two_site_phase_area_true Complex.I
 
 theorem two_site_native_current_false (direction : C19Neighbor) :
     nativeBondCurrent (c19Bond twoSiteGeometry (false, direction)) twoSiteState =
       -(2 * c19Weight direction / chi0 ^ 2) := by
-  unfold nativeBondCurrent
+  rw [nativeBondCurrent_eq_inner]
   change -(2 * c19Weight direction / chi0 ^ 2) *
       (inner (areaField twoSiteState false)
         (areaField twoSiteState true)).im =
@@ -67,7 +139,7 @@ theorem two_site_native_current_false (direction : C19Neighbor) :
 theorem two_site_native_current_true (direction : C19Neighbor) :
     nativeBondCurrent (c19Bond twoSiteGeometry (true, direction)) twoSiteState =
       2 * c19Weight direction / chi0 ^ 2 := by
-  unfold nativeBondCurrent
+  rw [nativeBondCurrent_eq_inner]
   change -(2 * c19Weight direction / chi0 ^ 2) *
       (inner (areaField twoSiteState true)
         (areaField twoSiteState false)).im =
@@ -78,15 +150,7 @@ theorem two_site_native_current_true (direction : C19Neighbor) :
 theorem two_site_phase_twist_native_moment :
     directedCurrentMoment twoSiteGeometry twoSiteState twoSiteCoordinate =
       -(96 : ℝ) / 361 := by
-  unfold directedCurrentMoment
-  change (∑ site : Bool, ∑ direction : C19Neighbor,
-    ((if !site then 1 else 0) - (if site then 1 else 0)) *
-      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction)) twoSiteState) =
-    -(96 : ℝ) / 361
-  rw [Fintype.sum_bool]
-  simp [Bool.not_true, Bool.not_false]
-  simp_rw [two_site_native_current_false, two_site_native_current_true]
-  norm_num [chi0, c19Weight, Fin.sum_univ_succ]
+  simpa [twoSiteState] using two_site_phase_moment_formula Complex.I
 
 theorem two_site_phase_twist_native_moment_inward :
     directedCurrentMoment twoSiteGeometry twoSiteState twoSiteCoordinate < 0 := by
@@ -101,7 +165,7 @@ theorem two_site_phase_twist_not_stationary :
     substrateChiSpringBondFirstVariation, bondAreaDifference,
     bondAreaFirstVariation, wedgeFirstVariation, wedgeSecondVariation,
     chiBondDifference, chiBondFirstVariation, c3RealPair, c3Zero,
-    twoSiteState, twoSitePsiScaleDirection, twoSiteGeometry, c19Bond,
+    twoSiteState, twoSitePhaseState, twoSiteScalarState, smul_eq_mul, twoSitePsiScaleDirection, twoSiteGeometry, c19Bond,
     c19Weight, stateLine, c3Line, c3Add, c3ScaleReal, difference,
     wedge, basis, density, chi0, Fintype.sum_bool, Fintype.sum_prod_type,
     Fin.sum_univ_succ,
@@ -149,62 +213,6 @@ theorem two_site_turning_current_moment_persists (h : ℝ) :
       twoSiteCoordinate = -(96 : ℝ) / 361 := by
   rw [two_site_turning_step_returns_candidate]
   exact two_site_phase_twist_native_moment
-
-/-!
-The phase-twisted seed belongs to a one-parameter family.  This separates the
-geometric current sign from the particular quarter-turn value and gives the
-mode condition needed for a later rotating-background proof.
--/
-
-def twoSitePhaseState (z : ℂ) : State Bool where
-  chi := fun _ => basis 0
-  psi := fun site => if site then z • basis 1 else basis 1
-
-/-!
-The smallest enlargement that can represent the observed action response has
-four complex scalar coordinates: one Ψ coefficient and one χ coefficient at
-each site, with the fixed transverse directions retained only as a symmetry
-ansatz.  This is a mode parameterization, not yet a claim that the ansatz is
-closed under the update.
--/
-
-def twoSiteScalarState (a b c d : ℂ) : State Bool where
-  chi := fun site => if site then d • basis 0 else c • basis 0
-  psi := fun site => if site then b • basis 1 else a • basis 1
-
-theorem two_site_scalar_area_false (a b c d : ℂ) :
-    areaField (twoSiteScalarState a b c d) false = (c * a) • basis 0 := by
-  funext component
-  fin_cases component <;>
-    simp [areaField, twoSiteScalarState, wedge, basis, smul_eq_mul]
-
-theorem two_site_scalar_area_true (a b c d : ℂ) :
-    areaField (twoSiteScalarState a b c d) true = (d * b) • basis 0 := by
-  funext component
-  fin_cases component <;>
-    simp [areaField, twoSiteScalarState, wedge, basis, smul_eq_mul]
-
-theorem two_site_scalar_moment_formula (a b c d : ℂ) :
-    directedCurrentMoment twoSiteGeometry (twoSiteScalarState a b c d)
-      twoSiteCoordinate =
-      -(96 : ℝ) / 361 * (star (c * a) * (d * b)).im := by
-  unfold directedCurrentMoment
-  change (∑ site : Bool, ∑ direction : C19Neighbor,
-    ((if !site then 1 else 0) - (if site then 1 else 0)) *
-      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction))
-        (twoSiteScalarState a b c d)) = _
-  rw [Fintype.sum_bool]
-  simp [twoSiteGeometry, two_site_scalar_area_false,
-    two_site_scalar_area_true, nativeBondCurrent, c19Bond, LeanDirac.inner,
-    basis, chi0, c19Weight, Fin.sum_univ_succ]
-  ring
-
-theorem two_site_scalar_moment_inward_of_positive_imag
-    (a b c d : ℂ) (hphase : 0 < (star (c * a) * (d * b)).im) :
-    directedCurrentMoment twoSiteGeometry (twoSiteScalarState a b c d)
-      twoSiteCoordinate < 0 := by
-  rw [two_site_scalar_moment_formula]
-  nlinarith
 
 set_option maxHeartbeats 6000000 in
 set_option maxRecDepth 100000 in
@@ -798,39 +806,6 @@ theorem two_site_scalar_explicit_zero_velocity_three_step_inward :
   unfold twoSiteScalarOverlap twoSiteScalarOverlapComplex at h
   nlinarith
 
-theorem two_site_phase_area_false (z : ℂ) :
-    areaField (twoSitePhaseState z) false = basis 0 := by
-  funext component
-  fin_cases component <;>
-    simp [areaField, twoSitePhaseState, wedge, basis]
-
-theorem two_site_phase_area_true (z : ℂ) :
-    areaField (twoSitePhaseState z) true = z • basis 0 := by
-  funext component
-  fin_cases component <;>
-    simp [areaField, twoSitePhaseState, wedge, basis, smul_eq_mul]
-
-theorem two_site_phase_moment_formula (z : ℂ) :
-    directedCurrentMoment twoSiteGeometry (twoSitePhaseState z)
-      twoSiteCoordinate = -(96 : ℝ) / 361 * z.im := by
-  unfold directedCurrentMoment
-  change (∑ site : Bool, ∑ direction : C19Neighbor,
-    ((if !site then 1 else 0) - (if site then 1 else 0)) *
-      nativeBondCurrent (c19Bond twoSiteGeometry (site, direction))
-        (twoSitePhaseState z)) = _
-  rw [Fintype.sum_bool]
-  simp [twoSiteGeometry, two_site_phase_area_false,
-    two_site_phase_area_true, nativeBondCurrent, c19Bond, LeanDirac.inner,
-    basis, chi0, c19Weight, Fin.sum_univ_succ]
-  ring
-
-theorem two_site_phase_moment_inward_of_positive_imag (z : ℂ)
-    (hz : 0 < z.im) :
-    directedCurrentMoment twoSiteGeometry (twoSitePhaseState z)
-      twoSiteCoordinate < 0 := by
-  rw [two_site_phase_moment_formula]
-  nlinarith
-
 /-!
 The fixed-amplitude phase family is not closed by the full centered update at
 the simplest release.  With the candidate used above as both committed layers,
@@ -853,9 +828,9 @@ theorem two_site_phase_family_not_closed_one_step :
         (twoSitePhaseState z).psi false 1 := by
     simpa [LeanGauge.advance] using hcomp
   have hcurr : twoSiteState.psi false 1 = (1 : ℂ) := by
-    simp [twoSiteState, basis]
+    simp [twoSiteState, twoSitePhaseState, twoSiteScalarState, basis]
   have hnext : (twoSitePhaseState z).psi false 1 = (1 : ℂ) := by
-    simp [twoSitePhaseState, basis]
+    simp [twoSitePhaseState, twoSiteScalarState, basis]
   rw [hcurr, hnext] at hcomp'
   have hzero :
       (LeanGauge.acceleration twoSiteState (c19Bond twoSiteGeometry)).psi false 1 = 0 := by
@@ -876,7 +851,7 @@ theorem two_site_phase_twist_chi_imaginary_response_differs :
     substrateChiSpringBondFirstVariation, bondAreaDifference,
     bondAreaFirstVariation, wedgeFirstVariation, wedgeSecondVariation,
     chiBondDifference, chiBondFirstVariation, c3RealPair, c3Zero,
-    twoSiteState, twoSiteGeometry, c19Bond, c19Weight, stateLine,
+    twoSiteState, twoSitePhaseState, twoSiteScalarState, smul_eq_mul, twoSiteGeometry, c19Bond, c19Weight, stateLine,
     c3Line, c3Add, c3ScaleReal, difference, wedge, basis, density, chi0,
     Fintype.sum_bool, Fintype.sum_prod_type, Fin.sum_univ_succ,
     Complex.normSq] at himag

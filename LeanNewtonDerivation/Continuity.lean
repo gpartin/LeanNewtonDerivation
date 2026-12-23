@@ -1,4 +1,8 @@
-import LeanNewtonDerivation.MaterialCurrent
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 noncomputable section
 
