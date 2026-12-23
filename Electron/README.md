@@ -250,6 +250,15 @@ the joint limit of increasing distance and observation time.
 
 ## What remains
 
+`WeakThreshold.lean` now packages the remaining first-acceleration sign gate
+for the actual `pairTerm`/`balanceTerm` decomposition.  Given the already
+proved `transferLimit`, a zero-source value for `balanceTerm`, and a genuine
+`HasDerivAt` certificate for its complete weak-source response, Lean proves
+the strict threshold whenever the combined slope is positive.  This is an
+action-level interface, not a supplied force law.  The derivative certificate
+and its positive combined coefficient are still open for the freely evolving
+packet; no Newton closure is claimed until those hypotheses are derived.
+
 The kinematic current-to-center implication is now proved by the three
 `Center` theorems above. For the full first acceleration, firstThreshold
 still requires balanceTerm to exceed the strictly positive quantity

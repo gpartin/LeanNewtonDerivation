@@ -5,6 +5,7 @@ import Electron.Extract
 import Electron.Comparison
 import Electron.Duration
 import Electron.PairDirection
+import Electron.WeakThreshold
 open Lean Meta Elab Command
 
 private meta def allowedFoundationAxiom (name : Name) : Bool :=
@@ -16,7 +17,7 @@ run_cmd do
     "Electron.Fourier", "Electron.Modes", "Electron.Evolution", "Electron.Launch", "Electron.Tail", "Electron.Control",
      "Electron.Balance", "Electron.Impulse", "Electron.Recoil", "Electron.Skew", "Electron.Center",
     "Electron.Interference", "Electron.Radial", "Electron.HalfTurn", "Electron.Fold", "Electron.Seven", "Electron.Epoch", "Electron.PhasePair", "Electron.Extract", "Electron.Comparison",
-    "Electron.Budget", "Electron.Parts", "Electron.LimitBound", "Electron.Duration", "Electron.FocusRows", "Electron.PhaseCost", "Electron.PairDirection"]
+    "Electron.Budget", "Electron.Parts", "Electron.LimitBound", "Electron.Duration", "Electron.FocusRows", "Electron.PhaseCost", "Electron.PairDirection", "Electron.WeakThreshold"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do

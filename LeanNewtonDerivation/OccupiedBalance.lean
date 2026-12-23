@@ -6,6 +6,7 @@ namespace LeanNewton
 
 open LeanEinstein
 open LeanEinstein.Stage2
+open Filter Topology
 
 /-!
 # Occupied-background contribution to the material balance
@@ -60,6 +61,50 @@ theorem occupied_background_alone_does_not_close_threshold
     ∃ r : ℝ, ¬ (-pair < contribution + r) := by
   refine ⟨-pair - contribution - 1, ?_⟩
   linarith
+
+/-! Even if a separate argument supplied only a nonnegative residual, that
+information would still not close the outward-pair case.  The residual has
+to beat the magnitude of the extracted pair term, not merely have a sign. -/
+theorem nonnegative_residual_does_not_close_outward_pair
+    {pair : ℝ} (hp : pair < 0) :
+    ∃ residual : ℝ, 0 ≤ residual ∧ ¬ (-pair < residual) := by
+  refine ⟨-pair, le_of_lt (neg_pos.mpr hp), ?_⟩
+  exact lt_irrefl _
+
+/-! The exact weak-source bridge needed by the electron calculation.  It does
+not assume a sign for either summand: a strictly positive slope of their sum
+is enough to obtain the full threshold for every sufficiently small positive
+source. -/
+theorem weak_threshold_of_positive_combined_slope
+    {pair balance : ℝ → ℝ} {α β : ℝ}
+    (hp : Tendsto (fun s : ℝ => pair s / s) (𝓝[>] 0) (𝓝 α))
+    (hb : Tendsto (fun s : ℝ => balance s / s) (𝓝[>] 0) (𝓝 β))
+    (hgap : 0 < α + β) :
+    ∀ᶠ s : ℝ in 𝓝[>] 0, -pair s < balance s := by
+  have hsum0 := hp.add hb
+  have hsum : Tendsto (fun s : ℝ => (pair s + balance s) / s)
+      (𝓝[>] 0) (𝓝 (α + β)) := by
+    apply hsum0.congr'
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have hs' : 0 < s := hs
+    field_simp [ne_of_gt hs']
+  filter_upwards [hsum.eventually (Ioi_mem_nhds hgap), self_mem_nhdsWithin]
+    with s hs hpos
+  have hsum_pos : 0 < pair s + balance s :=
+    by simpa using (lt_div_iff₀ hpos).mp hs
+  linarith
+
+/-! A derivative certificate is enough to supply the normalized weak-source
+limit used above.  This is deliberately generic: it does not assert that the
+current Electron packet has this certificate. -/
+theorem tendsto_div_of_hasDerivAt_zero
+    {f : ℝ → ℝ} {β : ℝ}
+    (hzero : f 0 = 0) (hderiv : HasDerivAt f β 0) :
+    Tendsto (fun s : ℝ => f s / s) (𝓝[>] 0) (𝓝 β) := by
+  apply hderiv.tendsto_slope_zero_right.congr'
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  have hs' : s ≠ 0 := ne_of_gt hs
+  simp [smul_eq_mul, div_eq_mul_inv, hzero, add_comm, mul_comm]
 
 end LeanNewton
 end

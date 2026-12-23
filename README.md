@@ -198,6 +198,23 @@ fail that inequality. Therefore a positive occupied-background chi gradient is
 not itself a proof of inward electron motion: the remaining native bond/current
 term must be derived and bounded for an admissible coupled packet. No theorem
 currently identifies the abstract residual with `Electron.Wave.balanceTerm`.
+The additional theorem
+`nonnegative_residual_does_not_close_outward_pair` makes the threshold precise
+in the regime already covered by `Electron.Wave.pairOutward`: when the extracted
+pair term is negative, nonnegativity of the remaining residual is still not
+enough; it must be strictly larger than the pair-term magnitude. This is a
+formal obstruction, not a sign claim about the actual packet's residual.
+`weak_threshold_of_positive_combined_slope` is the corresponding analytic
+bridge: once the actual packet proves a positive weak-source slope for the
+complete sum `pairTerm + balanceTerm`, Lean obtains the strict threshold for
+all sufficiently small positive source strengths. The packet-specific
+derivatives of the remainder and remaining C19 links are still required.
+`Electron.WeakThreshold.weak_packet_threshold_from_balance_derivative` now
+specializes that bridge to the actual electron `pairTerm` and `balanceTerm`:
+the existing `transferLimit` supplies the pair slope, while a zero-source
+balance value and a genuine derivative certificate are explicit remaining
+premises. This is a verified interface to the missing packet calculation, not
+an assumption that the premises hold.
 The existing `Electron.Extract` source depends on a separate generated
 `ProofParts`/lensing build and is therefore not imported into this standalone
 library; registering it would make the Newton build depend on that entire
