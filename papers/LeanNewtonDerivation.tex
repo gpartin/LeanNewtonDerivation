@@ -1,0 +1,99 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\emergencystretch=3em
+\author{Greg D. Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\title{Native C19 clock gradients, material-current identities and obstructions to Newtonian closure}
+\begin{document}
+\maketitle
+\begin{abstract}
+Native finite-lattice phase-charge balance yields exact first-moment and acceleration identities. An independently calibrated populated point family gives an inverse-square clock slope, not an assumed force law. Two-site witnesses prove that identical regulator density does not determine the current, and that a fixed-amplitude relative-phase family fails to close under the update. The inverse-square material acceleration result is conditional on a separate response hypothesis. These results are formalized in Lean 4 and merged into LeanPool.
+\end{abstract}
+\section{Native lattice model}
+The fixed v40.5 (FlatV37/V3.7) model carries two complex three-vectors $\Psi_i,\chi_i$ per cubic site. Set $\chi_0=\kappa=19$, $B=1$, $\rho_q=q^\dagger q$, $S_i=\rho_{\Psi_i}+\rho_{\chi_i}$ and $W_i=\chi_i\times\Psi_i$. The bilinear cross product is extended over $\mathbb C$. With six face offsets of weight 2 and twelve edge offsets of weight 1, define
+\[
+(Df)_i=\sum_{n\in N_{19}}w_n(f_i-f_{i+n}),\quad G_i=(DW)_i,\quad H_i=(D\chi)_i.
+\]
+Both bond orientations are counted. The action is $L=T-U$, where
+\begin{align*}
+T&=\tfrac12\sum_i(\|\dot\Psi_i\|^2+\|\dot\chi_i\|^2),\\
+U&=\sum_i\left[\frac{(\rho_{\chi_i}-361)^6}{4\cdot19^8}
++\tfrac12\rho_{\chi_i}\rho_{\Psi_i}+\tfrac14\rho_{\Psi_i}^2\right]\\
+&\quad+\sum_{i,n} w_n\left[\frac{\|W_{i+n}-W_i\|^2}{722}+\frac{\|\chi_{i+n}-\chi_i\|^2}{2}\right].
+\end{align*}
+Its local equations, written in lattice units, are
+\begin{align}
+\ddot\Psi_i&=-S_i\Psi_i-\frac{2}{361}(G_i\times\overline\chi_i),\\
+\ddot\chi_i&=-\left[\rho_{\Psi_i}+\frac{3(\rho_{\chi_i}-361)^5}{19^8}\right]\chi_i
+-\frac{2}{361}(\overline\Psi_i\times G_i)-2H_i.
+\end{align}
+The overbar is componentwise conjugation. The discrete dynamics used below are the synchronous centered rule
+\begin{equation}
+q_i^{m+1}=2q_i^m-q_i^{m-1}+h^2a_i(q^m),\quad q=(\Psi,\chi).
+\end{equation}
+For an infinite lattice only the incident local variation is needed, avoiding any assumption of finite total background energy. Discrete readouts are specified separately from continuous-time Hamiltonian conservation.
+\section{An exact transport identity}
+Let $h\ne0$ be the time step and $x_i$ any fixed real site coordinate on a finite lattice. The matter phase charge between layers is $Q_i^{m+1/2}=\operatorname{Im}\langle\Psi_i^m,\Psi_i^{m+1}\rangle/h$. The action-derived outward flux $F_i^m$ from the full native area coupling obeys
+\[
+Q_i^{m+1/2}-Q_i^{m-1/2}=-h F_i^m .
+\]
+The action flux is built from the weighted antisymmetric imaginary area overlap rather than an imposed force; opposite orientations cancel. Consequently the total charge is conserved and the first moment $M^{m+1/2}=\sum_i x_i Q_i^{m+1/2}$ satisfies
+\[
+M^{m+1/2}-M^{m-1/2}=-h A^m,\qquad A^m=\sum_i x_iF_i^m .
+\]
+For a nonzero common total $Q$, the corresponding centered acceleration of the charge center is
+\[
+\frac{M^{m+3/2}-2M^{m+1/2}+M^{m-1/2}}{Qh^2}
+=-\frac{A^{m+1}-A^m}{Qh}.
+\]
+The theorem applies to two consecutive freely evolved action steps. The moment is a signed phase-charge observable: localization, positivity and identification with a physical body's center must be established separately. The formal statements are \texttt{action\_phase\_charge\_first\_moment\_increment} and \texttt{action\_centered\_center\_acceleration\_eq\_outward\_moment\_variation} in namespace \texttt{LeanNewton}.
+
+\section{Independent clock response}
+The pinned gravity family supplies a positive source energy derivative $M_s=12D_*/\chi_{\mathrm{ref}}$ at the origin, where $D_*>0$ is the prepared background response coefficient. Define $\gamma=(48\pi D_*)^{-1}$. For positive radii $r,r+b$ and a sequence of lattice meshes tending to zero whose rescaled site radii converge to those radii, the derivative of the relative clock deficit per unit source parameter gives a contrast
+\[
+C_b(r)=-\frac{\gamma M_s}{r(r+b)}.
+\]
+The mesh limit is taken before $b\to0^+$. Hence $C_b(r)\to-\gamma M_s/r^2<0$ (theorem \texttt{radial\_limit}). The argument uses the independently derived continuum clock profile, not a formal differentiation of an uncontrolled finite-spacing approximation.
+
+At an exterior site the derivative of the measured two-layer material phase cosine is proportional to the clock derivative in the same prepared point history (theorem \texttt{measured\_slope}). In the two-sample release decomposition, matching the local temporal phase removes the opposite-root component, whereas a preparation scale different from one yields a nonzero admixture sufficiently far from the source for sufficiently small nonzero strength (theorem \texttt{far\_release}). A local temporal match does not imply a normal mode of the spatially coupled packet.
+
+\section{Obstructions and a conditional acceleration result}
+For the native directed bond readout
+\[
+J_{i\to j}=-\frac{2w_{ij}}{361}\operatorname{Im}\langle W_i,W_j\rangle,
+\]
+reversing the bond reverses the sign. On a two-site C19 geometry in which each offset crosses between sites, take $\chi=e_1$ at both sites. Choose the matter vectors $e_2,e_2$ or $e_2,ie_2$. The regulator densities are identical, but the directed current moments are respectively $0$ and $-96/361$. More generally the moment for the second matter amplitude $z$ is $-(96/361)\operatorname{Im}z$. The theorem
+\texttt{two\_site\_clock\_sector\_does\_not\_determine\_action\_moment} excludes a clock-only determination of transport on the unrestricted state family.
+
+Choosing the previous layer by the inverse centered map gives a native update returning to the twisted candidate with a negative directed moment and nonzero native acceleration (theorem \texttt{two\_site\_action\_update\_inward\_current\_witness}). Conversely, choosing the same twisted candidate on both initial layers and $h=1$ yields a next state outside the fixed-amplitude phase family (\texttt{two\_site\_phase\_family\_not\_closed\_one\_step}). A current sign alone is not a current-moment variation or sustained trajectory.
+
+The final conditional theorem \texttt{center\_acceleration\_inverse\_square\_of\_clock\_response} assumes a positive coefficient $K$ and $a_{\rm center}(b)=KC_b(r)$ for every baseline. It proves
+\[
+a_{\rm center}(b)<0\ (b>0),\quad
+\lim_{b\to0^+}a_{\rm center}(b)=-K\gamma M_s/r^2.
+\]
+The response equality is not a deduction of the clock result or continuity alone. Deriving it for a localized released probe with a preparation-independent coefficient is the outstanding Newtonian closure.
+
+\section{Reproducibility and scope}
+The accepted standalone source is commit \url{https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da}. Key files are \texttt{ActionCenterBridge.lean}, \texttt{Gradient.lean}, \texttt{SourceResponseObstruction.lean} and \texttt{NewtonComparison.lean}. LeanPool card \texttt{c19-newton}, entry module \texttt{LeanPool.C19Newton}, was introduced in merged PR \href{https://github.com/LeanPool/lean-pool/pull/1506}{1506} at merge commit \nolinkurl{8938132eae6adad5e81f3ab615f919b72a5214b6}. With the source's Lean 4.36.0 toolchain and pinned Lake manifest, run \texttt{lake exe cache get} and \texttt{python -B verify.py}. The verifier audits the standalone library; the published port is an explicitly defined subset.
+
+What is established is an exact action-to-current-to-center readout and an independent clock gradient. No universal matter force, equivalence principle, orbit, or measurement of Newton's gravitational constant follows without the missing response and physical calibration.
+\section*{Research and artifact provenance}
+G. D. Partin directed the research and selected the underlying framework. AI assistants produced most of the Lean proofs and the LeanPool port, and assisted with preparing this manuscript. This is a report of the formal results and their stated assumptions, not a report of physical measurements or independent empirical validation. LeanPool verification establishes the cited mathematical statements, not the empirical validity of the proposed lattice model.
+This manuscript is licensed under \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}; the separate Lean proof artifacts retain their own licenses.
+\begin{thebibliography}{9}
+\bibitem{core} G. D. Partin, \emph{C19Core: native variational dynamics and shared lattice results}, \url{https://github.com/gpartin/C19Core}.
+\bibitem{gravity} G. D. Partin, \emph{LeanGravityDerivation}, \url{https://github.com/gpartin/LeanGravityDerivation}.
+\bibitem{lean} L. de Moura and S. Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, CADE-28 (2021), pp. 625--635, \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean Mathematical Library}, CPP (2020), \url{https://doi.org/10.1145/3372885.3373824}.
+\bibitem{artifact} G. D. Partin, \emph{LeanNewtonDerivation}, public Lean artifact, \url{https://github.com/gpartin/LeanNewtonDerivation}.
+\bibitem{pool} LeanPool, C19 formalization, merged pull request(s) 1506, \url{https://github.com/LeanPool/lean-pool}.
+\end{thebibliography}
+\end{document}
