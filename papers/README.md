@@ -1,6 +1,6 @@
 # Research paper
 
-Greg D. Partin (2026). *Native C19 clock gradients, material-current identities and obstructions to Newtonian closure*. Version 1.0.0 preprint.
+Greg D. Partin (2026). *Native C19 clock gradients, material-current identities and obstructions to Newtonian closure*. Version 1.0 preprint.
 
 - [Read the paper (PDF)](LeanNewtonDerivation.pdf)
 - [Editable LaTeX source](LeanNewtonDerivation.tex)
