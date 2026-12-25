@@ -1,5 +1,7 @@
 # LeanNewtonDerivation
 
+**Research paper:** [read the preprint](papers/LeanNewtonDerivation.pdf) ([citation and manuscript license](papers/README.md)) | [Zenodo DOI 10.5281/zenodo.25642127](https://doi.org/10.5281/zenodo.25642127).
+
 Can a freely released material probe acquire the acceleration predicted by
 the clock signal of a weak source? This is the **GR-MOTION** project in
 [C19Workspace](https://github.com/gpartin/C19Workspace). Free fall remains open.
