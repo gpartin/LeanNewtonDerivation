@@ -462,3 +462,5 @@ When that phase is the clock-slope response, the moment converges to a positive
 constant times `1/r^2`. This is a conditional packet-response result; deriving
 that phase locking from a freely prepared v40.5 packet remains the final
 physical-response obligation.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
