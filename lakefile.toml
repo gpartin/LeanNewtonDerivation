@@ -12,7 +12,7 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
-rev = "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e"
+rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
 
 [[require]]
 name = "LeanMetricDerivation"
