@@ -7,14 +7,14 @@ name = "LeanNewtonDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "08d4e14fc0b26857a08f631224cb58794a5abeae"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanGravityDerivation"
 git = "https://github.com/gpartin/LeanGravityDerivation.git"
-rev = "dc5d8faa1a1dc758f769272e4662f26356aca88e"
+rev = "4fc5cf89c0687e7eacaf38d5c24e7237914336ec"
 
 [[require]]
 name = "LeanMetricDerivation"
 git = "https://github.com/gpartin/LeanMetricDerivation.git"
-rev = "39fcff2824d2541fabf0eef18b7a6328c4ea20f9"
+rev = "83030554a9bf36d0312b07d648def332041a4270"

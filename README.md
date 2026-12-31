@@ -142,7 +142,7 @@ the full native current. Its persistence on the weak release remains open.
 
 ## Reproduce
 
-Use Lean 4.36.0 with the committed Lake manifest and Python 3.
+Use Lean 4.37.0 with the committed Lake manifest and Python 3.
 
 ```sh
 lake exe cache get
