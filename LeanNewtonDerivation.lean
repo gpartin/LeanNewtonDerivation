@@ -17,3 +17,4 @@ import LeanNewtonDerivation.PacketResponse
 import LeanNewtonDerivation.BackgroundCriterion
 import LeanNewtonDerivation.ActionBound
 import LeanNewtonDerivation.TemporalBound
+import LeanNewtonDerivation.IndependentNewtonianTarget

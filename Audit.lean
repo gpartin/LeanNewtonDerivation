@@ -26,7 +26,8 @@ run_cmd do
     "LeanNewtonDerivation.SourceResponseObstruction",
     "LeanNewtonDerivation.PacketResponse"]
     ++ ["LeanNewtonDerivation.BackgroundCriterion",
-      "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound"]
+      "LeanNewtonDerivation.ActionBound", "LeanNewtonDerivation.TemporalBound",
+      "LeanNewtonDerivation.IndependentNewtonianTarget"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -121,3 +122,8 @@ run_cmd do
 #print axioms LeanNewton.two_site_scalar_explicit_zero_velocity_three_step_inward
 #print axioms LeanNewton.two_site_phase_family_not_closed_one_step
 #print axioms LeanNewton.two_site_phase_twist_chi_imaginary_response_differs
+
+#print axioms LeanNewton.native_point_readout_to_independent_kernel
+#print axioms LeanNewton.native_clock_contrast_to_independent_kernel
+#print axioms LeanNewton.independent_clock_short_baseline_limit
+#print axioms LeanNewton.unit_axis_native_independent_witness
