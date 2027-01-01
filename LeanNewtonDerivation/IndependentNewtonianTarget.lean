@@ -30,7 +30,6 @@ theorem independent_clock_formula (x : NewtonSpace) (hx : x ≠ 0) :
   have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
   rw [independentClockTarget, TauCeti.newtonianKernel_three, coupling]
   field_simp [hD.ne', hp, hn]
-  <;> ring
 
 theorem independent_clock_positive (x : NewtonSpace) (hx : x ≠ 0) :
     0 < independentClockTarget x := by
@@ -55,7 +54,6 @@ theorem native_point_readout_to_independent_kernel (n : ℕ)
   · unfold coupling sourceMass
     have hD := background_interior.2.1
     field_simp [hD.ne', Real.pi_ne_zero, norm_ne_zero_iff.mpr hx]
-    <;> ring
 
 /-- Positive axial evaluation of the independent spatial kernel. -/
 def independentAxis (r : ℝ) : NewtonSpace := EuclideanSpace.single (0 : Fin 3) r
@@ -84,8 +82,7 @@ theorem independent_kernel_contrast_eq (r b : ℝ) (hr : 0 < r) (hb : 0 < b) :
       -(coupling * sourceMass) / (r * (r + b)) := by
   rw [independent_axis_clock_formula _ (add_pos hr hb),
     independent_axis_clock_formula _ hr]
-  field_simp [hr.ne', hb.ne', (add_pos hr hb).ne']
-  <;> ring
+  field_simp [hr.ne', hb.ne', (add_pos hr hb).ne']; ring
 
 theorem native_clock_contrast_to_independent_kernel (n : ℕ)
     (a : ℕ → ℝ) (inner outer : ℕ → Site)
@@ -142,8 +139,8 @@ theorem unit_axis_offset_radius (j : ℕ) :
     intro i
     by_cases hi : i = 0
     · subst i
-      simp [unitAxisOffset, EuclideanSpace.single, PiLp.single_apply]
-    · simp [unitAxisOffset, hi, EuclideanSpace.single, PiLp.single_apply]
+      simp [unitAxisOffset, EuclideanSpace.single]
+    · simp [unitAxisOffset, hi, EuclideanSpace.single]
   rw [latticeRadius, h]
   simp [EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs,
     abs_of_nonneg (by positivity : 0 ≤ (j : ℝ) + 1)]
