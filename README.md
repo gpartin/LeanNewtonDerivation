@@ -464,3 +464,15 @@ that phase locking from a freely prepared v40.5 packet remains the final
 physical-response obligation.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+### Independent Newtonian-kernel endpoint
+
+`LeanNewtonDerivation.IndependentNewtonianTarget` compares the actual native
+calibrated point-source derivative and ordered two-point contrast to the
+independent three-dimensional Newtonian kernel in TauCeti, pinned at
+`8da081f38942c3b2b4930ac863f772106d6ef9d8`. The explicit positive source
+and unit-axis refinement witness prevent a vacuous zero-source match.
+The second limit still gives the inward inverse-square clock slope.
+The comparison does **not** turn the separate, conditional material-motion
+response into an unconditional Newtonian particle acceleration theorem.
+No action coefficient or original proof declaration has changed.
